@@ -1,0 +1,333 @@
+{
+ "language_code": "en",
+ "language_probability": 1.0,
+ "text": "Most people edit their videos by hand. Umm, so... Cloudcode can cut the pauses for you. Cloudcode can cut the pauses, add captions, and braid the color for you. Then you export, once for every platform.",
+ "words": [
+  {
+   "type": "word",
+   "text": "Most",
+   "start": 0.0,
+   "end": 0.32,
+   "speaker_id": "speaker_0",
+   "logprob": -0.2421
+  },
+  {
+   "type": "word",
+   "text": "people",
+   "start": 0.32,
+   "end": 0.64,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0122
+  },
+  {
+   "type": "word",
+   "text": "edit",
+   "start": 0.64,
+   "end": 0.98,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0029
+  },
+  {
+   "type": "word",
+   "text": "their",
+   "start": 0.98,
+   "end": 1.28,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0122
+  },
+  {
+   "type": "word",
+   "text": "videos",
+   "start": 1.28,
+   "end": 1.72,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0201
+  },
+  {
+   "type": "word",
+   "text": "by",
+   "start": 1.72,
+   "end": 1.94,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0055
+  },
+  {
+   "type": "word",
+   "text": "hand.",
+   "start": 1.94,
+   "end": 2.4,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0028
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 2.4,
+   "end": 5.38
+  },
+  {
+   "type": "word",
+   "text": "Umm,",
+   "start": 5.38,
+   "end": 6.02,
+   "speaker_id": "speaker_0",
+   "logprob": -2.9044
+  },
+  {
+   "type": "word",
+   "text": "so...",
+   "start": 6.02,
+   "end": 6.66,
+   "speaker_id": "speaker_0",
+   "logprob": -0.4657
+  },
+  {
+   "type": "word",
+   "text": "Claude Code",
+   "start": 6.66,
+   "end": 7.3,
+   "speaker_id": "speaker_0",
+   "logprob": -0.775
+  },
+  {
+   "type": "word",
+   "text": "can",
+   "start": 7.3,
+   "end": 7.6,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0082
+  },
+  {
+   "type": "word",
+   "text": "cut",
+   "start": 7.6,
+   "end": 7.9,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0068
+  },
+  {
+   "type": "word",
+   "text": "the",
+   "start": 7.9,
+   "end": 8.1,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0092
+  },
+  {
+   "type": "word",
+   "text": "pauses",
+   "start": 8.1,
+   "end": 8.5,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0548
+  },
+  {
+   "type": "word",
+   "text": "for",
+   "start": 8.5,
+   "end": 8.82,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0062
+  },
+  {
+   "type": "word",
+   "text": "you.",
+   "start": 8.82,
+   "end": 9.0,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0033
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 9.0,
+   "end": 10.8
+  },
+  {
+   "type": "word",
+   "text": "Claude Code",
+   "start": 10.8,
+   "end": 11.44,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0377
+  },
+  {
+   "type": "word",
+   "text": "can",
+   "start": 11.44,
+   "end": 11.7,
+   "speaker_id": "speaker_0",
+   "logprob": -0.004
+  },
+  {
+   "type": "word",
+   "text": "cut",
+   "start": 11.7,
+   "end": 12.02,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0026
+  },
+  {
+   "type": "word",
+   "text": "the",
+   "start": 12.02,
+   "end": 12.22,
+   "speaker_id": "speaker_0",
+   "logprob": -0.011
+  },
+  {
+   "type": "word",
+   "text": "pauses,",
+   "start": 12.22,
+   "end": 12.74,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0004
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 12.74,
+   "end": 12.98
+  },
+  {
+   "type": "word",
+   "text": "add",
+   "start": 12.98,
+   "end": 13.2,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0177
+  },
+  {
+   "type": "word",
+   "text": "captions,",
+   "start": 13.2,
+   "end": 13.74,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0168
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 13.74,
+   "end": 14.24
+  },
+  {
+   "type": "word",
+   "text": "and",
+   "start": 14.24,
+   "end": 14.4,
+   "speaker_id": "speaker_0",
+   "logprob": -0.015
+  },
+  {
+   "type": "word",
+   "text": "grade",
+   "start": 14.4,
+   "end": 14.66,
+   "speaker_id": "speaker_0",
+   "logprob": -1.2513
+  },
+  {
+   "type": "word",
+   "text": "the",
+   "start": 14.66,
+   "end": 14.9,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0133
+  },
+  {
+   "type": "word",
+   "text": "color",
+   "start": 14.9,
+   "end": 15.18,
+   "speaker_id": "speaker_0",
+   "logprob": -0.2269
+  },
+  {
+   "type": "word",
+   "text": "for",
+   "start": 15.18,
+   "end": 15.46,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0038
+  },
+  {
+   "type": "word",
+   "text": "you.",
+   "start": 15.46,
+   "end": 15.68,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0015
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 15.68,
+   "end": 17.6
+  },
+  {
+   "type": "word",
+   "text": "Then",
+   "start": 17.6,
+   "end": 18.1,
+   "speaker_id": "speaker_0",
+   "logprob": -0.2029
+  },
+  {
+   "type": "word",
+   "text": "you",
+   "start": 18.1,
+   "end": 18.22,
+   "speaker_id": "speaker_0",
+   "logprob": -0.2069
+  },
+  {
+   "type": "word",
+   "text": "export,",
+   "start": 18.22,
+   "end": 18.64,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0029
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 18.64,
+   "end": 18.9
+  },
+  {
+   "type": "word",
+   "text": "once",
+   "start": 18.9,
+   "end": 19.16,
+   "speaker_id": "speaker_0",
+   "logprob": -0.2913
+  },
+  {
+   "type": "word",
+   "text": "for",
+   "start": 19.16,
+   "end": 19.5,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0598
+  },
+  {
+   "type": "word",
+   "text": "every",
+   "start": 19.5,
+   "end": 19.78,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0055
+  },
+  {
+   "type": "word",
+   "text": "platform.",
+   "start": 19.78,
+   "end": 20.38,
+   "speaker_id": "speaker_0",
+   "logprob": -0.0108
+  }
+ ],
+ "duration": 21.909,
+ "source": "faster-whisper/small"
+}

@@ -1,0 +1,14 @@
+{
+  "enabledPlugins": {
+    "ai-editor@nextwork": true,
+    "creator-teardown@nextwork": true
+  },
+  "extraKnownMarketplaces": {
+    "nextwork": {
+      "source": {
+        "source": "github",
+        "repo": "nextwork-projects/ai-video-editor-cooked"
+      }
+    }
+  }
+}

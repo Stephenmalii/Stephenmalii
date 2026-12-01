@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:02,400
+Most people edit their videos by hand.
+
+2
+00:00:05,380 --> 00:00:06,660
+Umm, so...
+
+3
+00:00:06,660 --> 00:00:09,000
+Cloudcode can cut the pauses for you.
+
+4
+00:00:10,800 --> 00:00:15,680
+Cloudcode can cut the pauses, add captions, and braid the color for you.
+
+5
+00:00:17,600 --> 00:00:20,380
+Then you export, once for every platform.

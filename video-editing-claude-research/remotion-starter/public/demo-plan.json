@@ -1,0 +1,19 @@
+{
+  "fps": 60,
+  "durationSec": 5,
+  "video": "clip60.mp4",
+  "accent": "#FF7A1A",
+  "hook": { "text": "Stop editing by hand", "end": 2.4 },
+  "captions": [
+    { "text": "edit by hand", "start": 1.25, "end": 2.45, "style": "strike" },
+    { "text": "Claude Code", "start": 2.5, "end": 3.15, "style": "accent" },
+    { "text": "cuts the pauses", "start": 3.15, "end": 4.0 },
+    { "text": "adds captions", "start": 4.0, "end": 5.0 }
+  ],
+  "cards": [],
+  "sfx": [
+    { "file": "whoosh.mp3", "at": 0.0, "volume": 0.35 },
+    { "file": "hit.mp3", "at": 1.32, "volume": 0.4 },
+    { "file": "click.mp3", "at": 2.5, "volume": 0.5 }
+  ]
+}

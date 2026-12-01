@@ -1,0 +1,23 @@
+{
+ "master": "remotion-starter/out/demo.mp4",
+ "duration_s": 5.035,
+ "exports": [
+  {
+   "platform": "linkedin11",
+   "file": "samples/exports/demo_linkedin11_1080x1080.mp4",
+   "fps": "60/1",
+   "size_mb": 1.45,
+   "integrated_lufs": -14.1,
+   "true_peak_dbfs": -1.0,
+   "checks": {
+    "resolution": true,
+    "h264_yuv420p": true,
+    "duration_within_hint": true,
+    "loudness_within_1LU": true,
+    "peak_below_0dBFS": true
+   },
+   "note": "LinkedIn/X square fallback",
+   "ok": true
+  }
+ ]
+}

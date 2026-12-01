@@ -1,0 +1,9 @@
+node_modules/
+remotion-starter/out/
+remotion-starter/public/*.mp4
+*.mp4
+*.mov
+*.webm
+*.wav
+samples/edit/clips_graded/
+__pycache__/

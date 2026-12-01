@@ -1,0 +1,34 @@
+{
+ "version": 1,
+ "sources": {
+  "raw_clip": "/home/user/Stephenmalii/video-editing-claude-research/samples/raw_clip.mp4"
+ },
+ "ranges": [
+  {
+   "source": "raw_clip",
+   "start": 0.0,
+   "end": 2.48,
+   "beat": "HOOK",
+   "quote": "Most people edit their videos by hand.",
+   "reason": "Clean opener."
+  },
+  {
+   "source": "raw_clip",
+   "start": 10.72,
+   "end": 15.76,
+   "beat": "SOLUTION",
+   "quote": "Claude Code can cut the pauses, add captions, and grade the colour for you.",
+   "reason": "Complete retake; drops filler 'Umm, so' and the abandoned first take at 5.38-9.00."
+  },
+  {
+   "source": "raw_clip",
+   "start": 17.52,
+   "end": 20.46,
+   "beat": "CTA",
+   "quote": "Then you export once for every platform.",
+   "reason": "Closer."
+  }
+ ],
+ "grade": "neutral_punch",
+ "subtitles": "edit/master.srt"
+}
