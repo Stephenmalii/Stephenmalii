@@ -26,7 +26,7 @@ FAIL=0
 step "System tools"
 if ! command -v ffmpeg >/dev/null; then
   if command -v brew >/dev/null; then brew install ffmpeg
-  elif command -v apt-get >/dev/null; then (sudo -n true 2>/dev/null && SUDO=sudo || SUDO=""); $SUDO apt-get update -q && $SUDO apt-get install -y -q ffmpeg
+  elif command -v apt-get >/dev/null; then if [ "$(id -u)" = 0 ]; then SUDO=""; else SUDO="sudo"; fi; $SUDO apt-get update -q && $SUDO apt-get install -y -q ffmpeg
   else warn "install ffmpeg manually (https://ffmpeg.org/download.html)"; FAIL=1; fi
 fi
 command -v ffmpeg >/dev/null && ok "$(ffmpeg -version | head -1 | cut -d' ' -f1-3)"
