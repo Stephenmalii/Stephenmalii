@@ -22,3 +22,6 @@ Started: 2026-12-03
 | 8 | Remote employment | 12 | in progress |
 | 9 | Resume writing + AI opportunities | 13, 14 | in progress |
 | 10 | Tools/pricing + skill matrix data | 02, 16 | in progress |
+
+## Log
+- A08 Remote employment: DONE (12_Remote_Employment_Playbook.md, 33 sources). Limitation reported: WebFetch blocked for every host tried (gitlab, doist, zapier, greenhouse, himalayas, WWR, RemoteOK, FTC); findings rely on search-result snippets. Shared search budget exhausted after ~25 searches. Unverified: Jobspresso, Remote.co, JustRemote, Wellfound, Andela, Turing, Toptal, Arc, Toggl, Hotjar, Oyster/Rippling NG terms; FTC/FBI/EFCC scam pages.
