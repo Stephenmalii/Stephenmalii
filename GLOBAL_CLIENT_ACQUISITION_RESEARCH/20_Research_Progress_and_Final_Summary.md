@@ -25,3 +25,4 @@ Started: 2026-12-03
 
 ## Log
 - A08 Remote employment: DONE (12_Remote_Employment_Playbook.md, 33 sources). Limitation reported: WebFetch blocked for every host tried (gitlab, doist, zapier, greenhouse, himalayas, WWR, RemoteOK, FTC); findings rely on search-result snippets. Shared search budget exhausted after ~25 searches. Unverified: Jobspresso, Remote.co, JustRemote, Wellfound, Andela, Turing, Toptal, Arc, Toggl, Hotjar, Oyster/Rippling NG terms; FTC/FBI/EFCC scam pages.
+- A07 Social media: DONE (11_Social_Media_Prospecting_Playbook.md, 28 sources, 19 YouTube videos catalogued at description/chapter level - transcripts NOT accessible because youtube.com fetches are blocked). Shared WebSearch budget (200/turn) exhausted mid-run. Unverified: IG/FB/TikTok DM limits, subreddit rules, Threads search, Nigerian card acceptance for Sales Navigator/X.
