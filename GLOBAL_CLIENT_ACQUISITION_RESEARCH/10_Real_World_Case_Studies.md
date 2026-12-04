@@ -9,13 +9,15 @@ Agent: A06_case_studies · Research date: 2026-12-03 · Client context: Nigeria-
 **What was asked:** at least 40 real, publicly documented cases, with at least 10 Nigerian/African.
 
 **What was achieved:**
-- **33 case blocks**, all tied to a real public URL. 20 of them are Nigerian or African, well above the minimum of 10.
-- **9 further sources** were located (Section 3) but their content could not be extracted beyond a headline or one line. They are listed so a follow-up run can finish them. **They are not counted as cases.**
-- So 42 sources were located in total, but only 33 have enough content to count. **The target of 40 fully extracted cases was not met.** I chose not to pad the list with cases from memory, because the brief forbids invented or unverified material.
+- **45 case blocks**, all tied to a real public URL: Part A has 20, Part B has 13 and Part C has 12. **21 are Nigerian or African** (A1–A20 plus C5), well above the minimum of 10.
+- Part C was added in a second pass, after the search budget reset on 2026-12-04. It fills the service gaps: **5 resume-writing cases** (one Nigerian), plus VA, copywriting/content, LinkedIn-inbound writing, and automation.
+- **9 further sources** were located (Section 3) but their content could not be extracted beyond a headline. They are listed for follow-up and **are not counted as cases**.
+- Some blocks are thin (B6, B8, B10–B12). Counting only blocks with at least a discovery method and a reported outcome or lesson, there are **about 40 substantive cases**. No case was padded from memory.
+- **Service gap:** no well-documented first-person video-editing acquisition case was found. One claimed "MrBeast editor hired via Twitter DM" story could not be verified and was excluded.
 
-**Why the shortfall happened (access limitations):**
+**Access limitations:**
 1. **WebFetch was blocked for every external host** in this cloud session. DNS resolution failed for techcabal.com, techpoint.africa, zikoko.com, *.substack.com and pro.edgex.exchange, which means the session's network allowlist does not include them. No article was read in full.
-2. **The shared WebSearch budget (200 calls across all agents) ran out** partway through this agent's work.
+2. **The shared WebSearch budget (200 calls across all agents) ran out** during the first pass. It reset for the second pass (Part C).
 3. As a result, **every case below rests on search-engine extracts and snippets of the cited page**, not a full read. Figures are reported exactly as the snippets gave them, and all income figures are **self-reported** unless marked otherwise. Where the extract did not cover a field, the block says **"Not stated in retrieved extract"** rather than guessing.
 4. Reddit, LinkedIn feeds and private Facebook/Telegram groups could not be accessed directly. Reddit-type accounts appear only where they were quoted on dev.to, Hacker News or Medium.
 
@@ -343,7 +345,9 @@ Every case uses the same fields:
 - **Discovery:** Self-built prospect list.
 - **Contact:** Cold email.
 - **Pitch:** The first **20 AI-generated emails got zero responses**, which the author attributed to sounding automated. They **rewrote everything in their own voice**.
+- **Supporting materials:** A **90-second Loom video analysing the prospect's blog** (per a later search extract).
 - **Conversion:** First client after about **46 cold emails**. Most went unanswered.
+- **Reported result (self-reported):** "$6,400 in revenue from those five clients over 28 days".
 - **Evidence quality:** First-person account. Confidence: Medium-Low.
 - **Lessons:** Generic AI templates fail. Personalise by hand, and expect a reply rate in the low single digits.
 
@@ -458,6 +462,155 @@ Every case uses the same fields:
 
 ---
 
+### Part C — Resume writing, VA, copywriting and automation cases (12 cases; second pass, 2026-12-04)
+
+*The same limitation applies: these details come from search extracts, not full page reads.*
+
+---
+
+#### C1. Cameron Gurr ("bcpatchesco") — ex-Disney manager turned Fiverr resume writer (US)
+- **Source / URL:** Fiverr Community post (2025-06-25): https://community.fiverr.com/public/clubs/united-states-72ctf/blogs/from-dollar5-gigs-to-dollar1m-why-i-walked-away-from-disney-to-freelance-on-fiverr-2025-06-25 . WebProNews summary: https://www.webpronews.com/ex-disney-worker-earns-900k-freelancing-on-fiverr-in-5-years . Profile: https://www.fiverr.com/bcpatchesco
+- **Service:** Resume writing (career documents).
+- **Target audience:** Job seekers via Fiverr.
+- **Discovery:** **Fiverr marketplace (inbound)**. He started after being furloughed in 2020.
+- **Contact:** Fiverr orders and messages.
+- **Pitch:** He positioned the gig on his real expertise. At Disney he led onboarding, training and development of new hires, so he knew how hiring looks from the inside.
+- **Supporting materials:** Gig reviews. Per WebProNews, **"began with low-priced gigs, building a portfolio that attracted repeat business and positive reviews."**
+- **Conversion:** Reviews drove visibility, and visibility drove more orders.
+- **Reported result (self-reported, and the sources conflict):** The community post title says "$1M". A Business Insider excerpt and WebProNews say "more than $900,000" since 2020, "net over $100,000 in 2025". Client counts also conflict: 10,000+ on the profile vs "over 7,000" in the post.
+- **Evidence quality:** First-person account plus journalist-mediated self-report. Confidence: Medium.
+- **Lessons for the client:** This is **the closest analogue to the client's own business**. Fiverr resume writing can scale. **Start low-priced to collect reviews, then raise prices.** Position on hiring-side credibility (HR, recruiting, onboarding).
+
+---
+
+#### C2. Mary Southern — Resume Assassin (US resume writing business)
+- **Source / URL:** Starter Story: https://starterstory.com/stories/resumeassassin ; updates: https://www.starterstory.com/stories/resume-assassin and https://www.starterstory.com/stories/resume-assassin-05c8a9fa-849d-4ee6-a412-49038d80eee3
+- **Service:** Resumes, later adding cover letters, LinkedIn optimisation, group job-search coaching (2024) and a podcast ("Resume Assassin Presents Recruiting Insider").
+- **Target audience:** Job seekers.
+- **Discovery:** The main story's acquisition section was not in the extract. An update says growth of about 20% in a year came with "close to $0" spent on traditional marketing.
+- **Pitch / Conversion:** Not stated in retrieved extract.
+- **Reported result (self-reported):** "$300K/Year" headline; a later update is titled "crossed the 7-figure mark". Third-party figures range from $240K to $360K per year.
+- **Evidence quality:** Self-reported case study. Confidence: Medium.
+- **Lessons:** **Product ladder.** Start with resumes only, then add LinkedIn and cover letters, then group coaching and content. Content (a podcast) is part of the low-cost acquisition.
+
+---
+
+#### C3. Starter Story — "How I Started A Profitable Resume Writing Side Project" (Alex Benjamin, Aug 2019)
+- **Source / URL:** https://www.starterstory.com/start-resume-writing-service
+- **Service:** Resume writing (side project).
+- **Discovery:** First a website. The founder says "every marketing avenue has produced customers", naming **email marketing, direct LinkedIn message campaigns, and online forums**.
+- **Contact:** LinkedIn DMs, email and forums.
+- **Conversion:** The **first client arrived about 5 weeks after launch**.
+- **Reported result (self-reported):** "$1600 in total that month"; about $2,000/month revenue, solo.
+- **Evidence quality:** Self-reported case study. Confidence: Medium.
+- **Lessons:** **Plan for a lag of about 5 weeks.** LinkedIn DM campaigns work for resume services because job seekers are visible there.
+
+---
+
+#### C4. Mike McRitchie — "$30K/Year On The Side Writing Resumes" (Starter Story)
+- **Source / URL:** https://starterstory.com/stories/how-i-make-30k-year-on-the-side-writing-resumes
+- **Service:** Resume writing, plus web marketing content for telecom companies.
+- **Discovery:** The acquisition answer was cut off in the extract.
+- **Conversion:** A related McRitchie story describes closing clients through a **free 15-minute intro call**.
+- **Reported result (self-reported):** "over $30,000" last year from side hustles.
+- **Evidence quality:** Self-reported case study. Confidence: Medium-Low.
+- **Lessons:** A **free 15-minute call** is a low-friction close for higher-priced resume packages.
+
+---
+
+#### C5. Stephanie Chisom Ozuo — Cover My CV, global career advisor (Lagos, Nigeria)
+- **Source / URL:** OkayAfrica, "What It's Like To … Be a Global Career Advisor": https://www.okayafrica.com/what-its-like-to-be-a-global-career-advisor/799484
+- **Service:** CVs, cover letters and career-transition coaching (flagship "Career Transition Mastery" programme).
+- **Target audience:** Professionals making career moves, including international ones. She has lived and worked on multiple continents. Client geography was not specified in the extract.
+- **Discovery:** **X (Twitter), LinkedIn and referrals.** She says she has "never really spent a penny on marketing".
+- **Contact:** Social platforms, then a one-on-one consultation.
+- **Pitch:** **Credentials as a trust answer to scepticism**: a politics degree (Leicester) and an MSc in Career Development and Management (Coventry).
+- **Conversion:** Initial consultation, then a recommendation of the programme or another path.
+- **Reported result:** Repeat clients. Example: a client of about 50 leaving education after 20 years secured a government job. No income figures.
+- **Evidence quality:** Self-reported case study (journalist-mediated). Confidence: Medium.
+- **Lessons for the client:** This is **the most relevant Nigerian resume-writing precedent found**. Organic X/LinkedIn content plus referrals, and a **consultation-first sale into a higher-ticket programme**. Formal career-development credentials counter "why trust a Nigerian CV writer" doubts.
+
+---
+
+#### C6. Fiverr editorial — resume writers who got first clients through free resume reviews
+- **Source / URL:** Fiverr, "Can You Write a Killer Resume? Here's How to Get Paid to Do It": https://www.fiverr.com/news/professional-resume-writers
+- **Service:** Resume writing and career strategy.
+- **Discovery / Pitch:** **Free resume reviews** as the entry offer. One writer reports that of the first review clients, **"half of them bought rewrite services"**. A career strategist got clients first through **social media and freelance sites**, then "more and more by word-of-mouth".
+- **Evidence quality:** Self-reported (platform editorial; promotional context). Confidence: Medium-Low.
+- **Lessons:** **A free review is a natural lead magnet for resume writing**: a short written critique, then an offer to rewrite. The reported conversion of about 50% comes from one writer and is not a benchmark.
+
+---
+
+#### C7. Yvonne Audi — teacher turned writer, inbound client from her LinkedIn profile (AWAI, 2023)
+- **Source / URL:** AWAI (2023-03-19): https://www.awai.com/2023/03/linkedin-launched-teachers-writing-career/
+- **Service:** Freelance (copy/content) writing.
+- **Target audience:** Education-sector companies (matching her teaching background).
+- **Discovery:** **Inbound.** A prospect found her **LinkedIn profile** and contacted her in January.
+- **Contact:** LinkedIn message, then a Zoom call.
+- **Supporting materials:** **Samples tailored to the company**, sent after the call.
+- **Conversion:** Call, then tailored samples, then a client.
+- **Evidence quality:** Self-reported case study (vendor promotional; AWAI sells training). Confidence: Medium-Low.
+- **Lessons:** **Niche the LinkedIn profile to your past industry** so the right buyers find you. Send tailored samples after the call, not generic ones.
+
+---
+
+#### C8. Gina Horkey — writer and virtual assistant (US; later Horkey HandBook / Fully Booked VA)
+- **Source / URL:** The Work at Home Woman: https://www.theworkathomewoman.com/va-business/ ; Side Hustle Nation ep. 164: https://www.sidehustlenation.com/marketing-and-growing-a-freelance-side-hustle/ ; Double Your Freelancing: https://doubleyourfreelancing.com/student-success-story-gina-horkey/
+- **Service:** Freelance writing, then virtual assistance.
+- **Target audience:** Online entrepreneurs and bloggers.
+- **Discovery:** **First writing client came from a Facebook group she belonged to.** She does not recall whether she posted an offer or the client posted a need. **First VA client:** a "successful webpreneur". Through back-and-forth emails she noticed he struggled to keep up with his inbox, and offered help.
+- **Contact:** Facebook group, then an existing email relationship.
+- **Pitch:** **Spot an observed pain point (inbox overload), then offer a specific fix.**
+- **Reported result (self-reported):** About $4k/month within 6 months; "six-figure business owner in 21 months"; "almost $25k a month within about two years".
+- **Evidence quality:** First-person account (interviews). Confidence: Medium.
+- **Lessons:** Niche Facebook groups produce first clients. **Watch existing contacts for visible pain, then offer the specific fix.**
+
+---
+
+#### C9. Elna Cain — freelance writer (later clients included Walmart, OptinMonster)
+- **Source / URL:** FreelanceWriting.com interview: https://www.freelancewriting.com/?p=4916 ; Elna Cain blog: https://elnacain.com/blog/paid-writing-jobs-no-one-knows-you/ and https://elnacain.com/blog/land-first-freelance-writing-job
+- **Service:** Content writing / copywriting.
+- **Discovery:** **Curated job boards.** Her first major client came from **ProBlogger**. She advises skipping general boards for curated ones with fewer applicants.
+- **Supporting materials:** **A writer website.** "It wasn't until she set up her writer website and started pitching to job boards that she landed her first gig." She also reports getting jobs from her blog alone.
+- **Counterpoint:** She advises **against starting on Upwork**. An earlier post says she had no luck with job boards until she had a pitching strategy.
+- **Reported result (self-reported):** Described as a "six-figure writer" (Online Writing Club bio).
+- **Evidence quality:** First-person account. Confidence: Medium.
+- **Lessons:** **Own website plus curated boards plus a pitching strategy.** For resume writing, a simple site with before/after samples does the same job.
+
+---
+
+#### C10. "Mr. SharePoint" — $2M on Upwork with Microsoft 365 consulting and process automation
+- **Source / URL:** Upwork Leading Voices, "How I Earned $2 Million On Upwork": https://www.upwork.com/resources/leading-voices/how-i-earned-two-million
+- **Service:** Microsoft 365 consulting and digital process automation.
+- **Discovery:** Upwork, after being laid off.
+- **Supporting materials:** **Talent badges.** "I've seen my business grow more with each talent badge I've earned."
+- **Conversion:** After a change of business model, "the second million came faster, about a year".
+- **Reported result (self-reported):** $2M lifetime on Upwork.
+- **Evidence quality:** Self-reported case study (platform-published; promotional). Confidence: Medium-Low.
+- **Lessons:** **A narrow technical niche plus platform badges compound.** Note that Upwork's own guidance in the same series warns that generic AI-written proposals stand out negatively.
+
+---
+
+#### C11. Hashnode author — first Upwork gig by applying early with Zapier alerts (method now outdated)
+- **Source / URL:** "Boost Your Freelance Career: Use Zapier to Automate Upwork Job Searches": https://hashnode-hub.vercel.app/posts/66bb0c52af05322923cc928f
+- **Service:** Development/automation (freelancer).
+- **Discovery:** **Speed.** The author believed clients focus on the first 10–15 proposals (and admits there is no data behind that), so built **Upwork RSS → Zapier → Telegram alerts** in order to apply early.
+- **Important update:** Other sources report **Upwork discontinued RSS feeds on 20 August 2024** (e.g. https://giguphq.com/blog/upwork-rss-feed-vs-zapier-vs-ai). The exact setup no longer works. Use Upwork's own job alerts or saved searches instead.
+- **Evidence quality:** First-person account. Confidence: Medium-Low.
+- **Lessons:** **Applying early matters** (consistent with B3: 10+ bids in the first hour). Do not rely on deprecated tools.
+
+---
+
+#### C12. Growwstacks — first $1,000 Make.com automation client, then a reusable template
+- **Source / URL:** https://growwstacks.com/blog/make-com-automation-first-1000
+- **Service:** Make.com automation / lead generation.
+- **Discovery / Conversion:** A test project became the first $1,000 client. It was then **reused as a template across multiple clients**. The first build took about 2 weeks; later builds took 2–3 days each.
+- **Risk reported:** **Upwork cancelled a contract** because the project description mentioned Apollo scraping.
+- **Evidence quality:** Self-reported case study (self-published business blog). Confidence: Low-Medium.
+- **Lessons:** **Productise the first project into a repeatable template.** For resume writers, the equivalent is role-specific templates and processes (for example "UK NHS Band 5 CV"). Avoid listing work that may breach platform rules.
+
+---
+
 ## 3. Located but not extracted (verification queue — NOT counted as cases)
 
 These came up in search but returned no usable detail before both tools ran out. They are prioritised for a follow-up run.
@@ -487,26 +640,31 @@ These came up in search but returned no usable detail before both tools ran out.
 
 ## 4. Synthesis
 
-### 4.1 Which acquisition methods recur most (counted across the 33 cases)
+### 4.1 Which acquisition methods recur most (counted across the 45 cases)
 
 Method: each case is counted once per method it **explicitly** used, as reported in the extract. A case can use several methods. Cases with no extracted method (B6, B8, B10–B12) are counted only where a method is named in the title.
 
 | Acquisition method | Count | Cases | Of which Nigerian/African |
 |---|---|---|---|
-| Freelance marketplace (Upwork / Fiverr) profile + proposals | 8 | A1, A2, A3, A11, A12, A18, A19, A20 | 8 |
-| Cold outreach (email / DM / calls) | 8 | A6 (LinkedIn DMs), B1, B2, B3, B5, B7, B11, B13 | 1 |
-| LinkedIn (presence, outreach, applying) | 4 | A5, A6, A18, (Q8) | 3 |
+| Freelance marketplace (Upwork / Fiverr) profile + proposals | 12 | A1, A2, A3, A11, A12, A18, A19, A20, C1, C10, C11, C12 | 8 |
+| Cold outreach (email / DM / calls) | 9 | A6 (LinkedIn DMs), B1, B2, B3, B5, B7, B11, B13, C3 | 1 |
+| LinkedIn (presence, inbound profile, DMs, applying) | 6 | A5, A6, A18, C3, C5, C7 | 4 |
 | Community / mentor → referral (Slack, Telegram, mentorship) | 4 | A4, A8, A9 (communities advised), A17 | 4 |
-| Warm network / referral / "someone sent a link" | 4 | A7 (early roles), A10, A13 (boss), A16 | 4 |
-| Job board application (Wellfound/AngelList, direct applications) | 4 | A4, A7, A9, A6 (applied opportunities) | 4 |
-| Building in public / social posting (Twitter/X, Instagram) | 4 | A10, A14, A15, A16 | 4 |
+| Warm network / referral / word of mouth | 7 | A7 (early roles), A10, A13 (boss), A16, C5, C6, C8 (email contact) | 5 |
+| Job board application (Wellfound/AngelList, ProBlogger, direct applications) | 5 | A4, A6, A7, A9, C9 | 4 |
+| Building in public / social posting (Twitter/X, Instagram, Facebook groups) | 7 | A10, A14, A15, A16, C5, C6, C8 | 5 |
 | Portfolio platforms (Dribbble/Behance) | 2 | B9, A15 | 1 |
 | "Seeking work" public threads (r/forhire, HN monthly) | 2 | B3, B4 | 0 |
 | Recruitment / talent agency intermediary | 1 | A13 | 1 |
 | Training programme as signal (ALX) | 1 | A10 | 1 |
 | Inbound job offer via marketplace profile | 1 | A1 | 1 |
+| Free entry offer (free review / audit / Loom / intro call) | 4 | B1 (Loom), C4 (15-min call), C5 (consultation), C6 (free resume review) | 1 |
+| Own website / blog as credibility asset | 3 | C3, C9, B5 (sold websites) | 0 |
+| Productised / templated offer | 2 | C2 (product ladder), C12 | 0 |
 
-*Note: B6, B8, B10 and B12 name no specific acquisition method in their extracts, so they are left out of the counts.*
+*Note: B6, B8, B10 and B12 name no specific acquisition method in their extracts, so they are left out of the counts. C2's acquisition channel was not extracted, so it is counted only for its productised offer.*
+
+**Resume-writing-specific pattern (C1–C6):** the six resume cases split into **marketplace volume** (C1 Fiverr; A20) and **owned-channel/relationship** businesses (C2, C3, C4, C5). The owned-channel cases rely on LinkedIn DMs, X/LinkedIn content, referrals and a free entry offer (review, consultation or 15-minute call). Both routes report six-figure (self-reported) outcomes in the US. The only Nigerian resume case with a documented method (C5) used the owned-channel route.
 
 **Reading the table:**
 1. **Marketplaces dominate the African sample (8 of 20).** This matches TechCabal's report that Payoneer's 2023 report lists Nigeria among the countries with the most users outside the US, which implies heavy marketplace activity. The same sample also holds most of the reported **bias and account-risk** problems (A2, A3, A19, A1's suspension).
@@ -552,14 +710,18 @@ Evidence first, then inference.
 
 | Stage | How it happened in these cases | Cases |
 |---|---|---|
-| **First client** | **Warm or adjacent network**: a classmate saw Instagram (A16); a social media announcement (A10); a boss linked her to an agency (A13); "someone sent a link" (A7); a Slack mentor (A8); a mentorship request (A4) | A4, A7, A8, A10, A13, A16 |
+| **First client** | **Warm or adjacent network**: a classmate saw Instagram (A16); a social media announcement (A10); a boss linked her to an agency (A13); "someone sent a link" (A7); a Slack mentor (A8); a mentorship request (A4) | A4, A7, A8, A10, A13, A16, C8 (Facebook group; observed pain in an email contact) |
 | | **Low-price local or agency work as a portfolio builder**: ₦1,000 flyers (A15); $175/month agency clients (A13) | A13, A15 |
 | | **Public seeking-work posts and fast replies**: r/forhire, HN, Reddit DMs | B3, B4 |
 | | **High-volume cold outreach** with low conversion (about 46 emails for 1 client) | B1, B2, B5 |
+| | **Free entry offer converting to paid**: a free resume review (about half bought rewrites in one account), a free 15-min call, a Loom audit | B1, C4, C6 |
+| | **Low-priced marketplace gigs to collect reviews** (Fiverr resume writing started low) | C1 |
 | **Later clients** | **Accumulated platform trust**: Top Rated status and reviews bring inbound work and even job offers (A1, A2) | A1, A2, A11 |
 | | **Retainers and long contracts** replace one-off gigs (A11: about 6-month contracts) | A11 |
 | | **Global-benchmark job applications** once there is a track record (A7 via Wellfound; A5 via LinkedIn recruiters) | A5, A7 |
-| | **LinkedIn compounding**: outreach in year one, larger clients later (A6) | A6 |
+| | **LinkedIn compounding**: outreach in year one, larger clients later (A6); a niche LinkedIn profile brings inbound clients (C7) | A6, C7 |
+| | **Referrals and repeat clients with near-zero marketing spend** (resume businesses) | C2, C5 |
+| | **Productising**: templates, a product ladder, higher-ticket programmes | C2, C5, C12 |
 
 **Pattern (research inference):** first clients come from **trust you already have** (people who know you) or **volume** (many bids or emails). Later clients come from **trust you have accumulated** (reviews, public work, referrals) and arrive increasingly inbound. Nobody in the sample reported a cold stranger paying a premium on day one.
 
@@ -573,18 +735,19 @@ Evidence first, then inference.
    - **(a) one marketplace** (Upwork or Fiverr) for trust signals and reviews;
    - **(b) LinkedIn** for outreach, applications and content, as in the A6 pattern;
    - **(c) one relationship channel**: career-coach, recruiter or HR communities, in the style of A4 and A8.
-2. **Target repeat buyers (B2 logic).** Career coaches, outplacement firms, small recruitment agencies and university career services outsource resume work. One agency relationship can be worth more than 20 individual job seekers.
-3. **Prove ATS and interview outcomes, not volume.** Volume claims are common among Nigerian Fiverr resume sellers (A20). Use anonymised before/after samples and client-permitted testimonials that mention interviews.
-4. **First-client script (warm, A10 style).** Post on LinkedIn, WhatsApp status and Instagram: *"I now write ATS-ready resumes and LinkedIn profiles for people applying to UK/US/Canada roles. I'm taking 3 clients this month at an introductory rate in exchange for a review. DM 'CV'."* Expect weeks to months before conversion (A10 took 8 months for VA work).
-5. **Before any direct (non-platform) contract, ask how they pay.** Ask: *"How do you normally pay international contractors: Wise, Payoneer, Deel, or bank transfer to a USD account?"* Have a Payoneer **and** a Grey or Raenest USD account ready. Do not depend on PayPal (A3, Section 4.3).
-6. **Never misrepresent your location** (A19). Compete with a niche, for example "UK healthcare and NHS applications", "US federal resumes" or "Canadian newcomer resumes".
-7. **Price against global benchmarks** (A7), and count 10–15% platform fees (A12) plus FX spread.
+2. **Lead with a free resume review (C6) or a 15-minute call (C4, C5)**, and start Fiverr gigs low to collect reviews before raising prices (C1).
+3. **Target repeat buyers (B2 logic).** Career coaches, outplacement firms, small recruitment agencies and university career services outsource resume work. One agency relationship can be worth more than 20 individual job seekers.
+4. **Prove ATS and interview outcomes, not volume.** Volume claims are common among Nigerian Fiverr resume sellers (A20). Use anonymised before/after samples and client-permitted testimonials that mention interviews.
+5. **First-client script (warm, A10 style).** Post on LinkedIn, WhatsApp status and Instagram: *"I now write ATS-ready resumes and LinkedIn profiles for people applying to UK/US/Canada roles. I'm taking 3 clients this month at an introductory rate in exchange for a review. DM 'CV'."* Expect weeks to months before conversion (A10 took 8 months for VA work).
+6. **Before any direct (non-platform) contract, ask how they pay.** Ask: *"How do you normally pay international contractors: Wise, Payoneer, Deel, or bank transfer to a USD account?"* Have a Payoneer **and** a Grey or Raenest USD account ready. Do not depend on PayPal (A3, Section 4.3).
+7. **Never misrepresent your location** (A19). Compete with a niche, for example "UK healthcare and NHS applications", "US federal resumes" or "Canadian newcomer resumes".
+8. **Price against global benchmarks** (A7), and count 10–15% platform fees (A12) plus FX spread.
 
 ---
 
 ## 6. Sources
 
-All URLs below were surfaced by WebSearch on 2026-12-03. **No page could be opened directly (WebFetch blocked).** Details come from search extracts.
+All URLs below were surfaced by WebSearch on 2026-12-03 and 2026-12-04. **No page could be opened directly (WebFetch blocked).** Details come from search extracts.
 
 **Nigerian / African cases**
 - Neopanther (TechCabal Digital Nomads syndication), Eseandre Otomiewor, 2026-07-25: https://www.neopanther.com/2026/07/25/digital-nomads-eseandre-otomiewor-built-a-100000-business-then-started-over-in-the-us/
@@ -631,6 +794,25 @@ All URLs below were surfaced by WebSearch on 2026-12-03. **No page could be open
 - Indie Hackers threads: https://www.indiehackers.com/post/freelancers-how-did-you-land-your-first-client-3b1c21c966 ; https://www.indiehackers.com/post/how-i-use-outreach-to-get-new-clients-248a68c3f5
 - Side Hustle Club: https://sidehustleclub.substack.com/p/get-freelance-writing-clients-without
 - Medium Freelance Writing: https://medium.com/freelance-writing/does-cold-emailing-work-to-find-freelance-clients-bb7fd8841eed
+
+**Part C (second pass)**
+- Fiverr Community, Cameron Gurr: https://community.fiverr.com/public/clubs/united-states-72ctf/blogs/from-dollar5-gigs-to-dollar1m-why-i-walked-away-from-disney-to-freelance-on-fiverr-2025-06-25
+- WebProNews, ex-Disney worker: https://www.webpronews.com/ex-disney-worker-earns-900k-freelancing-on-fiverr-in-5-years
+- Starter Story, Resume Assassin: https://starterstory.com/stories/resumeassassin
+- Starter Story, resume side project: https://www.starterstory.com/start-resume-writing-service
+- Starter Story, McRitchie: https://starterstory.com/stories/how-i-make-30k-year-on-the-side-writing-resumes
+- OkayAfrica, Stephanie Chisom Ozuo: https://www.okayafrica.com/what-its-like-to-be-a-global-career-advisor/799484
+- Fiverr News, professional resume writers: https://www.fiverr.com/news/professional-resume-writers
+- AWAI, Yvonne Audi: https://www.awai.com/2023/03/linkedin-launched-teachers-writing-career/
+- The Work at Home Woman, Gina Horkey: https://www.theworkathomewoman.com/va-business/
+- Side Hustle Nation ep. 164: https://www.sidehustlenation.com/marketing-and-growing-a-freelance-side-hustle/
+- Double Your Freelancing, Gina Horkey: https://doubleyourfreelancing.com/student-success-story-gina-horkey/
+- FreelanceWriting.com, Elna Cain: https://www.freelancewriting.com/?p=4916
+- Elna Cain blog: https://elnacain.com/blog/paid-writing-jobs-no-one-knows-you/
+- Upwork Leading Voices, $2M: https://www.upwork.com/resources/leading-voices/how-i-earned-two-million
+- Hashnode mirror, Zapier/Upwork alerts: https://hashnode-hub.vercel.app/posts/66bb0c52af05322923cc928f
+- GigUp, Upwork RSS deprecation: https://giguphq.com/blog/upwork-rss-feed-vs-zapier-vs-ai
+- Growwstacks, Make.com first $1,000: https://growwstacks.com/blog/make-com-automation-first-1000
 
 **Payments / context**
 - Techpoint, freelancers payment: https://techpoint.africa/insight/freelancers-payment/

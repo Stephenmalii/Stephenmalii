@@ -571,3 +571,23 @@ Official (not re-fetched this session)
 - CRTC CASL - https://crtc.gc.ca/eng/internet/anti.htm
 - ACMA - https://www.acma.gov.au/
 - Google email sender guidelines - https://support.google.com/a/answer/81126
+
+Added 2026-12-04 (real-world examples and recipient evidence)
+- Kate Citron, Substack - https://katecitron.substack.com/p/how-i-cold-email-my-way-to-new-freelance
+- GTMnow, 6 best cold emails - https://gtmnow.com/cold-email-examples/
+- Woodpecker, Laura Lopuch good vs bad - https://woodpecker.co/blog/bad-cold-email-to-good-cold-email-examples/
+- Predictable Revenue, Laura Lopuch - https://predictablerevenue.com/blog/writing-emails-work-conversation-copywriting-specialist-laura-lopuch/
+- Copyhackers, cold emails for services - https://copyhackers.com/how-to-write-cold-emails/
+- Gong, cold email examples - https://www.gong.io/blog/cold-email-examples
+- Salesforge, funny cold emails - https://www.salesforge.ai/blog/funny-cold-emails
+- Single Grain ebook - https://www.singlegrain.com/wp-content/uploads/2019/04/6-Cold-Email-Case-Studies-Ebook.pdf ; https://www.singlegrain.com/email-marketing/6-cold-email-case-studies-with-great-reply-rates/
+- Hunter, 5 cold email examples - https://hunter.io/blog/cold-email-examples/
+- Ryan Robinson interview with Alex Berman - https://www.ryrob.com/alex-berman-interview-cold-email/
+- LinkedIn, Mario Coutino case - https://www.linkedin.com/pulse/138-cold-email-2-paying-customers-15-days-case-study-proof-couti%C3%B1o
+- Medium, Better Marketing retainers - https://medium.com/better-marketing/how-i-used-cold-emailing-to-land-six-figure-marketing-retainers-c3953b1a11d4
+- Medium, Bhavil Jain - https://medium.com/@bhavil.jain1998/how-i-used-chatgpt-to-write-a-cold-email-that-landed-me-a-client-fe6b941ebcaa
+- Indie Hackers, ColdClicks - https://www.indiehackers.com/post/our-first-customer-with-personalized-cold-email-d0940bcc57
+- Indie Hackers, $4m pipeline - https://www.indiehackers.com/post/4m-in-pipeline-generated-via-cold-emailing-quick-takeaways-851f20d61a
+- Drive Your Business Substack (recipient view) - https://driveyourbusiness.substack.com/p/cold-emails-for-small-business
+- Scientific Asia (template) - https://scientificasia.net/cold-email-scripts-that-land-clients-in-2025/
+- Video editing outreach guides (templates) - https://www.salesforge.ai/blog/how-to-get-clients-for-video-editing

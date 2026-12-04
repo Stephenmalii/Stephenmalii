@@ -1367,3 +1367,830 @@ of local rankings get lost in migrations. Best of luck.
 **Approach basis:** SEO inbox saturation and audit-based personalisation ([Hunter](https://hunter.io/blog/three-tactics-and-templates-to-land-seo-clients/)); Overloop's multichannel agency playbook reports vendor-measured averages (4.3% reply, 1.6% meeting) - self-reported ([Overloop](https://overloop.com/playbooks/content-marketing)).
 
 ---
+### Library 11 - Paid ads (Meta / Google)
+
+**ICP:** Businesses already running Meta or Google ads (proven budget and willingness to pay for marketing) whose creative is stale or whose landing page doesn't match the ad.
+Typically DTC brands, local clinics/med spas, course creators and home-service firms managed by the owner or a generalist.
+
+**Target industries:** E-commerce/DTC, med spas and clinics, home services, coaches and course creators, real estate, B2B SaaS (LinkedIn/Google).
+
+**Top buying signals:** Meta Ad Library shows the same 1-3 creatives running for 60+ days; ads all one format (only static images); ad promises an offer the landing page doesn't show; first-ever campaign live (new advertiser); hiring "paid social specialist"; agency churn (founder posts "looking for a new ads agency"). Signal-to-pitch mapping, e.g., stale creative -> creative strategy pitch, is suggested by ad-library prospecting guides ([Omni Online Strategies](https://omnionlinestrategies.com/blog/consultants-meta-ad-data-identify-pitch-moment)).
+
+**Decision-maker titles:** Founder/CEO, Head of Growth, Performance Marketing Manager, Marketing Director, Owner (local).
+
+**Search queries**
+```
+Meta Ad Library: facebook.com/ads/library -> All ads -> country [UK/US] -> keyword "[niche] free shipping" or "[service] [city]"
+Google Ads Transparency Center: adstransparency.google.com -> search advertiser/domain
+site:linkedin.com/jobs "paid social" OR "performance marketing" freelance contract
+"looking for a facebook ads" agency OR freelancer site:reddit.com/r/PPC OR site:reddit.com/r/ecommerce after:2026-09-01
+site:linkedin.com/in "head of growth" "DTC" "London"
+```
+
+**Prospect research checklist**
+- [ ] Ad Library: number of active ads, start dates, formats, offers, landing URLs; screenshot.
+- [ ] Click through: does landing page headline/offer match the ad?
+- [ ] Mobile landing page speed and above-the-fold CTA.
+- [ ] Check if Meta Pixel / Google tag is present (Meta Pixel Helper / Tag Assistant extensions).
+- [ ] Pick ONE observation for email 1; keep the full audit for the call ([Omni Online Strategies](https://omnionlinestrategies.com/blog/personalize-cold-outreach-meta-ad-creative)).
+
+**Recommended entry offer:** free **"3 new ad angles"** (3 creative concepts/hooks written from their reviews and product pages, as text or rough mockups) or a **landing-page match check** -> paid account audit (read-only access) -> creative production package -> monthly management.
+
+**Subject lines**
+1. `your [month] ads still running`
+2. `3 new angles for [brand]`
+3. `ad vs landing page on [product]`
+4. `[brand]'s meta ads`
+5. `hooks from your reviews`
+
+**Initial cold email (<120 words)**
+```
+Subject: your [month] ads still running
+
+Hi [First name],
+
+[Brand]'s Meta Ad Library shows [N] active ads, and the main ones have
+been running since [month] with the same [static image of X]. The ad
+mentions [offer], but the landing page I reached doesn't show it above
+the fold.
+
+I work on paid social creative for [niche] brands. I wrote 3 new ad
+angles from your own customer reviews, ready to test.
+
+Want me to send them?
+
+[SIGN-OFF BLOCK]
+```
+(Never claim "your ROAS is low" - you can't see their data. Describe only what is public.)
+
+**LinkedIn note (<=200 chars)**
+> Hi [Name] - I work on Meta ad creative for [niche] brands. Saw [Brand]'s ads in the Ad Library and drafted 3 new angles from your reviews. Happy to share - connect?
+
+**Follow-up DM**
+> Thanks [Name]. Angle 1 is built around the review that says "[short real quote from their public reviews]". Want all three?
+
+**X DM** (founders/marketers active on X)
+> Hey [Name], saw [Brand]'s ad running since [month]. Wrote 3 fresh hooks from your reviews - want them? Free, no call.
+
+**Follow-up 1 (day 3-4)**
+```
+Hi [First name], here's angle 1 so you can judge:
+Hook: "[hook]"  Visual: [description]  CTA: [CTA]
+Two more ready if useful.
+```
+
+**Follow-up 2 (day 7-10, value-add)**
+```
+Subject: landing page check for [brand]
+
+Hi [First name], I compared your top ad with its landing page: [link
+to 1-page doc]. Two mismatches and one quick fix. If you'd like a full
+account audit, I'd need read-only access - fixed fee, no retainer
+commitment.
+```
+
+**Break-up**
+```
+Hi [First name], I'll stop here. The angles and the landing page notes
+are yours to test. Good luck with [season/launch].
+```
+
+**Response to positive reply**
+> Here they are: [link]. If you'd like the audit, please add me as a partner with analyst/read-only access in Meta Business Settings (no password sharing). I'll deliver findings within [X] days and walk you through them on a 20-minute call.
+
+**Supporting portfolio:** ad creative samples (static + video scripts); a sample audit (redacted); results only with screenshots and permission; Meta Blueprint certification only if held.
+
+**Discovery-call questions**
+1. Monthly ad spend range and channels?
+2. What's your target CPA/ROAS or lead cost, and how is it measured?
+3. Who makes creative now?
+4. What tracking is in place (Pixel, Conversions API, GA4)?
+5. Best-selling products / most profitable services?
+6. Past agencies: what worked and what didn't?
+7. How quickly can you approve new creative?
+
+**Proposal structure:** audit findings; strategy (structure, audiences, creative testing plan); creative volume per month; reporting cadence; management fee (flat or % of spend with a floor); minimum term; access via partner permissions; ad spend paid directly by client.
+
+**Pricing considerations:** separate creative production from management; flat fee early (percentage-of-spend only works at larger budgets); never hold client ad spend; performance bonuses only with agreed tracking. Logins from new geographies can trigger security checks; partner access avoids this (research inference, per file 08).
+
+**Approach basis:** active advertisers have budget and accept paid marketing; open with one specific ad observation ([Omni Online Strategies](https://omnionlinestrategies.com/blog/marketing-agencies-meta-ad-library-new-clients), [Hyperfx](https://www.hyperfx.ai/recipes/meta-ads-library-lead-gen-workflow)) - Expert opinion. The 15-20% reply rates claimed for this approach are a vendor claim, unverified.
+
+---
+
+### Library 12 - Virtual assistance / operations
+
+**ICP:** Busy solo founders, coaches, real-estate agents and recruiters whose inbox, calendar, CRM and follow-ups are slipping, and who publicly say so.
+Best fit for this freelancer: **recruitment agencies and career coaches needing a recruitment/admin assistant** (CV formatting, scheduling, ATS updates), which uses resume expertise (per file 08).
+
+**Target industries:** Recruitment/staffing, real estate, coaching/consulting, e-commerce sellers, small agencies, podcasters.
+
+**Top buying signals:** posts like "drowning in emails" / "need to hire an assistant"; slow replies (e.g., you enquire and wait days); calendar booking via back-and-forth emails; job ads for "executive assistant" or "admin assistant"; recruiter with many open roles and no coordinator; founder posting about working weekends on admin.
+
+**Decision-maker titles:** Founder/Owner, CEO, Agency Director, Broker/Realtor, Head of Talent, Chief of Staff.
+
+**Search queries**
+```
+"need an assistant" OR "drowning in admin" site:linkedin.com/posts
+site:linkedin.com/jobs "virtual assistant" OR "executive assistant" remote part-time
+"recruitment coordinator" contract remote site:linkedin.com/jobs
+site:reddit.com/r/Entrepreneur "hire a VA" after:2026-09-01
+site:linkedin.com/in "realtor" "team lead" "Phoenix"
+```
+Upwork: search "virtual assistant recruitment", "executive assistant", "recruiting coordinator" (largest volume for VA per file 08).
+
+**Prospect research checklist**
+- [ ] What tasks do they visibly do themselves (posting, scheduling, replying, invoicing)?
+- [ ] Which tools do they use (Calendly link? HubSpot forms? Bullhorn for recruiters?).
+- [ ] Their time zone vs yours (UTC+1): what overlap can you offer honestly?
+- [ ] Any hiring post (role description = task list for your pitch).
+
+**Recommended entry offer:** a free **"first 2 weeks plan"** (the tasks you'd take over, in what order, with SOPs) -> **paid 1-week trial** (e.g., 10 hours) -> monthly hours package. VA buyers buy trust and reliability, so lead with a short intro Loom and clear availability (file 08).
+
+**Subject lines**
+1. `taking [task] off your plate`
+2. `first 2 weeks plan for [name]`
+3. `your [assistant role] post`
+4. `recruitment admin for [agency]`
+5. `inbox + calendar help`
+
+**Initial cold email (<120 words)**
+```
+Subject: taking [task] off your plate
+
+Hi [First name],
+
+Your post on [date] about spending [weekends/evenings] on [inbox,
+scheduling, invoicing] stood out. I'm a virtual assistant for [coaches /
+recruiters], working [UK hours / US morning hours] from Nigeria.
+
+I wrote a short "first 2 weeks" plan: which tasks I'd take first, the
+tools I'd use ([Google Workspace, Calendly, HubSpot]) and how we'd check
+in daily.
+
+Want me to send it? A 1-week paid trial is an option if it looks right.
+
+[SIGN-OFF BLOCK]
+```
+
+**Recruiter variant**
+```
+Subject: recruitment admin for [agency]
+
+Hi [First name], [Agency] has [N] live roles. I support recruiters with
+CV formatting to your template, interview scheduling and ATS updates -
+I also write CVs, so candidate documents go out client-ready. Would a
+paid trial week help during this hiring push?
+```
+
+**LinkedIn note (<=200 chars)**
+> Hi [Name] - I'm a VA for [recruiters/coaches]. Your post about [admin pain] resonated; I wrote a short plan for taking it off your plate. Happy to share.
+
+**Follow-up DM**
+> Thanks for connecting! Here's a 60-second intro video so you can hear how I work: [Loom]. The plan covers [task 1, 2, 3]. Want it?
+
+**Follow-up 1 (day 3-4)**
+```
+Hi [First name], one example from the plan: [task] - I'd set up
+[a canned-reply library / a booking link that removes back-and-forth]
+in week 1. Full plan ready whenever you'd like it.
+```
+
+**Follow-up 2 (day 7-10, value-add)**
+```
+Subject: sop sample for [task]
+
+Hi [First name], here's an example SOP for [inbox triage] I'd use in
+week 1: [link]. Free to keep. If you'd like me to run it for you, a
+paid trial week is [hours/price].
+```
+
+**Break-up**
+```
+Hi [First name], I'll leave it here. If your workload spikes, I'm one
+reply away - happy to start with a small trial.
+```
+
+**Response to positive reply**
+> Thank you! Plan attached as a link: [link]. Next step: a 15-minute call to confirm tasks, tools and check-in times. For the trial, I'll work from delegated access (e.g., Google Workspace delegation, a shared password manager like Bitwarden) - never your personal passwords. What times suit?
+
+**Supporting portfolio:** 60-second intro Loom; 2 SOP samples; a sample weekly report; tool certifications actually held (HubSpot Academy, Google); references from past employers/clients if available.
+
+**Discovery-call questions**
+1. Which 3 tasks take most of your time that someone else could do?
+2. What tools and logins would I need?
+3. What hours must I be online, and how fast must I reply?
+4. How do you want to communicate (Slack, WhatsApp, email)?
+5. What does a great first month look like?
+6. Any confidentiality requirements (NDA, candidate data)?
+7. How many hours per week to start?
+
+**Proposal structure:** task list; working hours and response time; tools/access method; reporting (daily/weekly summary); trial terms; monthly package hours and rate; confidentiality/NDA; notice period.
+
+**Pricing considerations:** hourly or monthly hours packages with rollover rules; a premium for US-overlap night hours is justified; competition is crowded (Philippines, India, LatAm, Africa), so niche + tool skills differentiate (file 08). Upwork's guide lists entry-level/admin roles around $10-20/hr (advertised; via file 08).
+
+**Approach basis:** VA guidance favours targeting hiring-intent prospects and value-add follow-ups ([Prospeo VA guide](https://prospeo.io/s/virtual-assistant-cold-email-template), [Reply.io VA template](https://reply.io/email-templates/cold-email-template-for-virtual-assistant/)) - Vendor opinion; trust-based buying and trial-week model from file 08 (research inference).
+
+---
+
+### Library 13 - AI and automation (Zapier/Make/n8n, chatbots)
+
+**ICP:** SMBs and small agencies (5-50 staff) using several disconnected tools (forms, CRM, email, invoicing) where staff copy data by hand or leads wait hours for replies.
+Also recruiters (CV intake -> ATS -> reply), clinics (booking reminders) and e-commerce brands (support chatbot).
+
+**Target industries:** Marketing agencies, recruitment firms, real estate, clinics, home services, coaches, e-commerce.
+
+**Top buying signals:** contact form says "we'll reply within 24-48 hours"; you submit an enquiry and get no auto-acknowledgement; job ad for "data entry" or "admin" describing copy-paste work; posts complaining "Zapier keeps breaking" or about automation costs; website chat that's just an email form; hiring support staff. Demand evidence: Upwork reports strong growth in AI integration and chatbot skills (vendor data via file 08: [Upwork In-Demand Skills 2026](https://upwork.com/research/in-demand-skills-2026)).
+
+**Decision-maker titles:** Owner/Founder, COO, Operations Manager, Head of Operations, Agency Director, Head of Customer Support.
+
+**Search queries**
+```
+site:linkedin.com/jobs "data entry" "copy" "spreadsheet" small business
+"zapier" "keeps breaking" OR "too expensive" site:reddit.com after:2026-08-01
+"we will respond within 48 hours" "contact us" "agency" "London"
+site:linkedin.com/in "operations manager" "marketing agency" "Austin"
+"manual" "every week" "report" site:linkedin.com/posts operations
+```
+
+**Prospect research checklist**
+- [ ] Submit their contact form with a genuine (non-deceptive) enquiry ONLY if you actually have a question; otherwise infer from the form text. Note reply time and whether an auto-acknowledgement arrived. (Do not submit fake leads - it wastes their staff time and is deceptive.)
+- [ ] Identify tools (Wappalyzer: HubSpot, Typeform, Calendly, Shopify...).
+- [ ] Find ONE manual process visible publicly (job ad description, form, booking flow).
+- [ ] Map it: trigger -> steps -> output; estimate hours saved only as a range they can check.
+- [ ] Record a 60-90 second demo of a similar generic automation you built (demo-first beats portfolio per file 08).
+
+**Recommended entry offer:** free **process map + 60-second demo** of the automation for their visible manual step -> fixed-price first automation -> automation roadmap -> monthly maintenance retainer.
+
+**Subject lines**
+1. `[form name] to [crm] by hand?`
+2. `60-second demo for [company]`
+3. `the "within 48 hours" line`
+4. `your [role] job ad`
+5. `[tool] + [tool] for [company]`
+
+**Initial cold email (<120 words)**
+```
+Subject: [form name] to [crm] by hand?
+
+Hi [First name],
+
+Your [job ad for an Admin Assistant] lists "[copying enquiries from the
+website form into the CRM and sending a reply]" as a daily task. That's
+a step that can run automatically: form -> [CRM] record -> personalised
+reply in minutes -> task for your team.
+
+I build automations in [Make / n8n / Zapier]. I recorded a 60-second
+demo of the same flow using dummy data.
+
+Want me to send it?
+
+[SIGN-OFF BLOCK]
+```
+
+**Chatbot variant (first line)**
+> "Your site's chat widget collects an email and says someone will reply later - for questions like [opening hours / pricing / booking], a bot trained only on your own pages could answer instantly and hand off the rest."
+
+**LinkedIn note (<=200 chars)**
+> Hi [Name] - I build [Make/n8n] automations for [agencies]. Your [job ad/post] mentions [manual task]; I recorded a 60-sec demo of automating it. Connect?
+
+**Follow-up DM**
+> Thanks! Here's the demo: [Loom]. It uses dummy data - in your setup it'd connect [tool A] and [tool B]. Worth a 15-min chat?
+
+**X DM**
+> Hey [Name] - saw your post about [manual task]. Built a quick demo of automating it in [n8n]: [link]. Happy to explain how it'd fit your stack.
+
+**Follow-up 1 (day 3-4)**
+```
+Hi [First name], one detail: the flow also logs every enquiry to a
+sheet, so you'd see volume and response times weekly without anyone
+compiling it. Demo still available.
+```
+
+**Follow-up 2 (day 7-10, value-add)**
+```
+Subject: process map for [company]
+
+Hi [First name], I mapped the [enquiry -> CRM -> reply] process as I
+understand it from your site: [link]. It shows 3 steps that could be
+automated and 1 that should stay human. Free to keep. Fixed-price build
+available if helpful.
+```
+
+**Break-up**
+```
+Hi [First name], I'll leave it here. The map and demo are yours. If
+[Zapier costs / a manual process] ever becomes a pain, I'm a reply away.
+```
+
+**Response to positive reply**
+> Great - demo here: [link]. On a 20-minute call I'd like to see the current process live (screen share) so I can quote a fixed price. I'll need your tool list and who owns each account; I'll build in your accounts so you own everything.
+
+**Supporting portfolio:** 3 demo recordings (recruiter CV intake -> ATS; lead form -> CRM -> reply; weekly report automation); process-map samples; a public n8n/Make template if you've published one; GitHub for custom code. Recruiter-focused demos link to resume expertise (file 08).
+
+**Discovery-call questions**
+1. Walk me through the process step by step - who does what, and when?
+2. How many times per week does it happen?
+3. Which tools, and which plan tiers (API access limits)?
+4. What breaks today, and what happens when it does?
+5. What data is sensitive (GDPR, candidate/patient data)?
+6. Who will maintain it after handover?
+7. For AI features: what must the bot never say or do?
+8. How will we measure success (hours saved, response time)?
+
+**Proposal structure:** current vs future process map; scope per workflow; tools and subscriptions (client-owned); error handling and monitoring; testing; documentation/Loom handover; price per workflow; maintenance retainer; data protection notes.
+
+**Pricing considerations:** fixed price per workflow, retainer for monitoring/changes. A blog source (low confidence, via file 08) puts single workflows around $500-2,000 ([BetOnAI](https://betonai.net/ai-automation-pricing-2027-what-to-charge-n8n-make-zapier-ai-agents/)). Client pays tool subscriptions and API usage directly. For AI bots, include monthly tuning.
+
+**Approach basis:** process-diagnosis/demo-first approach (file 08, research inference); n8n workflow examples showing typical stacks ([n8n workflow 7532](https://n8n.io/workflows/7532-cold-email-outreach-personalized-by-business-with-gmail-google-sheet-and-gemini/)); Zapier/Make -> n8n migration offers exist on Upwork ([Upwork listing](https://www.upwork.com/services/product/development-it-your-zapier-or-make-automations-migrated-to-n8n-and-a-lower-monthly-bill-2088826089813840586)).
+
+---
+
+### Library 14 - Data analysis / Power BI / Excel
+
+**ICP:** SMBs (10-200 staff) and departments whose reporting lives in manual Excel files rebuilt weekly, with an owner/ops/finance lead who wants a live view of sales, operations or finance.
+Also recruitment agencies wanting placement/pipeline dashboards (fits resume/recruitment knowledge).
+
+**Target industries:** Wholesale/distribution, retail, logistics, professional services, recruitment, nonprofits, healthcare admin, e-commerce.
+
+**Top buying signals:** job ad mentioning "weekly reporting in Excel" or "Power BI nice to have"; Upwork posts for dashboards (plentiful per file 08); ops/finance manager posting about spreadsheet pain; company adopting Microsoft 365; growth (new locations) without an analyst; nonprofit annual report with hand-made charts.
+
+**Decision-maker titles:** Owner/MD, Finance Director/CFO, Financial Controller, Operations Manager/Director, Head of Sales, Department head (rather than HR, per [The Bricks](https://www.thebricks.com/resources/guide-how-to-get-power-bi-projects)).
+
+**Search queries**
+```
+site:linkedin.com/jobs "weekly reports" "Excel" "operations manager" -"Power BI developer"
+site:linkedin.com/jobs "Power BI" "nice to have" small company
+site:upwork.com/freelance-jobs "power bi dashboard"
+site:linkedin.com/in "financial controller" "wholesale" "Midlands"
+"KPI dashboard" "Excel" help site:reddit.com/r/excel after:2026-09-01
+```
+
+**Prospect research checklist**
+- [ ] Read job ads for reporting tasks (they describe the pain in their words).
+- [ ] Identify their likely data sources (Shopify, Xero/QuickBooks, ATS, CRM).
+- [ ] Find public data in their niche to build a sample dashboard (e.g., open government data for their sector).
+- [ ] Decide ONE question their dashboard would answer ("which branch is behind target this week?").
+
+**Recommended entry offer:** free **sample dashboard on public data from their industry** (published to a public Power BI/Looker Studio link - never with their private data) -> paid "first dashboard" fixed scope -> monthly reporting retainer.
+
+**Subject lines**
+1. `the weekly report in your job ad`
+2. `[industry] dashboard sample`
+3. `excel to power bi for [company]`
+4. `one view of [metric]`
+5. `reporting for [department]`
+
+**Initial cold email (<120 words)**
+```
+Subject: the weekly report in your job ad
+
+Hi [First name],
+
+Your [Operations Coordinator] ad says the role "[compiles weekly sales
+reports in Excel]". If that report is rebuilt by hand each week, it can
+usually be automated so it refreshes from [Xero / Shopify / your CRM]
+and anyone can filter it.
+
+I build Power BI and Excel reporting for [industry] companies. Here's a
+sample dashboard I made on public [industry] data: [link].
+
+Would something like that for your weekly report be useful?
+
+[SIGN-OFF BLOCK]
+```
+
+**LinkedIn note (<=200 chars)**
+> Hi [Name] - I build Power BI/Excel reporting for [industry] teams. Saw [Company]'s ad mentions weekly Excel reports; I made a sample dashboard you may like.
+
+**Follow-up DM**
+> Thanks! Sample here: [link]. If you share what's in the weekly report (no data needed, just the columns), I can sketch how it would look automated.
+
+**Follow-up 1 (day 3-4)**
+```
+Hi [First name], a question that might be useful even if you don't hire
+me: how many hours a week go into that report? If it's more than [an
+hour or two], automation usually pays back quickly. Sample's here: [link].
+```
+
+**Follow-up 2 (day 7-10, value-add)**
+```
+Subject: report mockup for [company]
+
+Hi [First name], I mocked up how your weekly report could look - built on
+dummy numbers using the metrics in your job ad: [link]. Fixed-price build
+from your real data is possible if it's useful.
+```
+
+**Break-up**
+```
+Hi [First name], I'll stop here. The mockup is yours. If reporting ever
+becomes a bottleneck, I'm a reply away.
+```
+
+**Response to positive reply**
+> Great. To scope it: which systems hold the data, who uses the report and how often, and do you have Power BI Pro / Microsoft 365 licences? I'll quote a fixed price for the first dashboard after a 20-minute call. I'm happy to sign an NDA and work only in your tenant.
+
+**Supporting portfolio:** 3 public dashboards (Power BI "publish to web" is only for public data; or Looker Studio/Tableau Public) on relevant industries, including one recruitment/HR dashboard; an Excel automation sample (Power Query); certification only if held (Microsoft PL-300).
+
+**Discovery-call questions**
+1. What decisions would this report help you make?
+2. Where does the data live and how clean is it?
+3. Who consumes the report and on which devices?
+4. How often must it refresh?
+5. Licences: Power BI Pro, Fabric, Excel only?
+6. Data sensitivity and access controls?
+7. Who maintains it after handover?
+
+**Proposal structure:** business questions; data sources and model; dashboard pages and KPIs; refresh/automation; security; training/handover; fixed price; monthly support option.
+
+**Pricing considerations:** fixed price for first dashboard, hourly/retainer for changes; low-end competition exists (some Freelancer.com bids around $12/hr per search results), so compete on business understanding and communication, not price ([The Bricks](https://www.thebricks.com/resources/guide-how-to-become-power-bi-freelancer)).
+
+**Approach basis:** target department heads with a data-driven observation, niche positioning, sample dashboards ([The Bricks guides, Oct 2025](https://www.thebricks.com/resources/guide-how-to-get-power-bi-projects)) - Expert opinion; Upwork postings asking for 2-3 sample dashboards ([Upwork Power BI jobs](https://www.upwork.com/freelance-jobs/microsoft-power-bi/)) - Independently verifiable.
+
+---
+
+### Library 15 - Ghostwriting / LinkedIn content for founders
+
+**ICP:** B2B founders, consultants and executives whose buyers are on LinkedIn, who have expertise and opinions (visible in comments, podcasts, talks) but post rarely or inconsistently.
+Ideal: firms selling high-value services where one client covers a year of ghostwriting fees.
+
+**Target industries:** B2B SaaS, consulting, recruitment agency owners (strong fit), HR tech, fintech, professional services, agencies.
+
+**Top buying signals:** thoughtful comments on others' posts but few own posts; posting gaps; spoke on a podcast/webinar recently (raw material); new company launch or funding; new role (CEO appointment); posts that get engagement but irregularly; hiring for marketing.
+
+**Decision-maker titles:** Founder/CEO, Managing Partner, Principal Consultant, Chief of Staff (gatekeeper), Head of Marketing (for exec programmes).
+
+**Search queries**
+```
+site:linkedin.com/in "founder" "recruitment" "London" (then check activity tab)
+site:podcasts.apple.com "founder" "[niche]" episode 2026
+"guest" "episode" "founder of" "[niche]" site:youtube.com
+site:linkedin.com/posts "just raised" "[niche]" founder
+site:linkedin.com/in "CEO" "HR tech" "Toronto"
+```
+
+**Prospect research checklist**
+- [ ] Activity tab: posts in last 90 days, comments, what got engagement.
+- [ ] Find one podcast/talk/article where they said something post-worthy.
+- [ ] Note their voice (formal/casual, emojis, length).
+- [ ] Engage first: comment meaningfully on 1-2 posts before DMing (LinkedIn comment then DM is the best channel per file 08).
+- [ ] Your own profile must show recent posts - cold DMs work poorly without a persuasive profile and published content ([Copyblogger](https://copyblogger.com/get-clients-on-linkedin/)).
+
+**Recommended entry offer:** **2 free sample posts written from their own podcast/comment** (in their voice, for them to keep) -> paid trial month (e.g., 8 posts) -> monthly retainer.
+
+**Subject lines (email, only for founders with published business emails)**
+1. `2 posts from your [podcast] episode`
+2. `your comment on [person]'s post`
+3. `linkedin drafts for [name]`
+4. `[topic] as a post`
+5. `ghostwriting for [company]`
+
+**LinkedIn connection note (primary, <=200 chars)**
+> Hi [Name] - your comment on [person]'s post about [topic] was sharper than most posts I read. I ghostwrite for [niche] founders. Would like to connect.
+
+**Follow-up DM after acceptance**
+> Thanks [Name]. Your point on [podcast/comment] about [idea] would make a strong post on its own. I drafted two versions in your voice - want them? Yours to use, no obligation.
+
+**Initial cold email (<120 words)**
+```
+Subject: 2 posts from your [podcast] episode
+
+Hi [First name],
+
+Listened to your episode on [podcast] - the part at [timestamp] about
+[specific idea] is the kind of thing [their buyers] would save and share.
+I noticed you haven't posted on LinkedIn since [month].
+
+I'm a ghostwriter for [niche] founders. I turned that segment into two
+LinkedIn post drafts in your voice.
+
+Want me to send them? They're yours either way.
+
+[SIGN-OFF BLOCK]
+```
+
+**X DM**
+> Hey [Name] - your thread on [topic] would translate well to LinkedIn for [their buyer]. I ghostwrite for founders; drafted a LinkedIn version - want it?
+
+**Follow-up 1 (day 3-4, DM)**
+> Here's the first one so it's easy to judge: "[first 2 lines of the draft]..." Happy to send the full pair.
+
+**Follow-up 2 (day 7-10, value-add)**
+> I also pulled 10 post ideas from your podcast, comments and talks into a list - [link]. Even if you write them yourself, it's a month of content.
+
+**Break-up**
+> I'll leave it there, [Name] - the drafts and ideas are yours. If you decide to post consistently next quarter, I'm happy to help.
+
+**Response to positive reply**
+> Great! Both drafts: [Google Doc link]. If they're close, a trial month is [N] posts with a 30-minute monthly interview where I capture your stories and opinions. You approve everything before it's posted. Want to set up the first interview?
+
+**Supporting portfolio:** your own LinkedIn feed (consistent posting is the portfolio); 5-10 sample posts for different voices; testimonials only if real; any published bylines. Be transparent that ghostwritten posts are approved by the client - Inc. notes clients still need to engage personally for results ([Inc.](https://www.inc.com/sam-blum/linkedin-ghostwriters-can-help-you-go-viral-but-youre-not-off-the-hook.html)).
+
+**Discovery-call questions**
+1. What do you want LinkedIn to do for you - clients, hiring, investors, speaking?
+2. Who exactly should read your posts?
+3. What topics do you have strong opinions on? What's off-limits?
+4. How much time can you give monthly (interview, approvals)?
+5. Will you respond to comments yourself?
+6. Who approves posts, and how fast?
+7. How will we judge success at 90 days (inbound DMs, calls, not just likes)?
+
+**Proposal structure:** goals and audience; content pillars; monthly deliverables (posts, comments strategy, interview); workflow and approvals; reporting (qualitative: inbound conversations); price; 3-month minimum; confidentiality.
+
+**Pricing considerations:** price per month by post count; reported ranges vary widely - e.g., a vendor survey reports a ~$140 median per post and an expert blog suggests $50-150/post at entry level (both via file 08: [LigoSocial](https://ligosocial.com/blog/linkedin-ghostwriter-cost), [DEV](https://dev.to/edward_berg_49b842f7dac9e/linkedin-ghostwriting-rates-in-2026-what-to-charge-and-how-to-land-clients-who-actually-pay-it-5f8)). Treat as indicative only.
+
+**Approach basis:** narrow offer + persuasive own profile + conversational outreach ([Copyblogger](https://copyblogger.com/get-clients-on-linkedin/)); inbound often works for founder-focused ghostwriters (one Indie Hackers anecdote); comment-then-DM channel (file 08).
+
+---
+
+### Library 16 - Translation / localisation
+
+**ICP:** SMEs and SaaS/e-commerce companies expanding into a market where your language pair is spoken, whose site/product is partially translated or machine-translated.
+For a Nigeria-based freelancer: realistic pairs include English <-> French (Francophone Africa, Canada, France), plus Yoruba/Igbo/Hausa/Nigerian Pidgin for brands, NGOs and research bodies targeting Nigerian audiences. Only pitch language pairs you are genuinely qualified in.
+
+**Target industries:** SaaS, e-commerce, NGOs/international development, edtech, fintech entering Africa, market research firms, healthcare communication (with credentials), media/subtitling.
+
+**Top buying signals:** new country launch or "now available in [country]" announcement; site with a language switcher but untranslated checkout/emails; machine-translation errors visible; hiring "country manager" for a new market; NGO tenders for local-language materials; fintech/edtech expanding into Nigeria/West Africa (local-language support needs). Translation demand on Upwork fell -19% (Nov 2022-Feb 2024, Bloomberry), so niche/localisation and post-editing positioning matters more than generic translation ([Bloomberry](https://bloomberry.com/blog/i-analyzed-5m-freelancing-jobs-to-see-what-jobs-are-being-replaced-by-ai/)).
+
+**Decision-maker titles:** Head of International/Expansion, Localisation Manager, Country Manager, Marketing Manager, Product Manager, Programme Manager (NGOs), Communications Officer.
+
+**Search queries**
+```
+"now available in" "Nigeria" OR "Ghana" OR "Côte d'Ivoire" app 2026
+"expanding into" "West Africa" fintech site:techcabal.com OR site:techcrunch.com
+site:linkedin.com/jobs "country manager" "francophone Africa"
+"localisation manager" OR "localization manager" site:linkedin.com/in
+"request for proposals" translation "Hausa" OR "Yoruba" OR "Igbo"
+site:linkedin.com/jobs "French" "translator" freelance remote
+```
+
+**Prospect research checklist**
+- [ ] Check the localised pages for errors, untranslated strings, wrong formats (currency, dates).
+- [ ] Note which customer touchpoints are still English-only (checkout, emails, help centre).
+- [ ] Identify the expansion trigger (press release, job ads).
+- [ ] Confirm your credentials (degree, ATA/CIOL/NAN membership, test scores) - ATA advises clients must quickly see specialisation, experience and references ([ATA](https://www.atanet.org/business-strategies/finding-your-first-translation-clients/)).
+
+**Recommended entry offer:** free **localisation spot-check** (one page reviewed, 3-5 issues with corrected versions) or **a translated sample of one key page section** -> paid page/project translation -> ongoing localisation retainer (releases, emails, support content).
+
+**Subject lines**
+1. `your [language] checkout page`
+2. `[product] in [language]`
+3. `3 fixes on your [language] site`
+4. `[country] launch localisation`
+5. `[language] help centre`
+
+**Initial cold email (<120 words)**
+```
+Subject: your [language] checkout page
+
+Hi [First name],
+
+Saw [Company] launched in [country] in [month]. The [French] homepage
+reads well, but checkout and the confirmation email are still in
+English, and the [pricing page] shows "[phrase]" which a [Francophone]
+customer would likely read as [meaning].
+
+I'm a [English-French] translator specialising in [fintech/e-commerce].
+I spot-checked one page and noted 4 fixes with corrected text.
+
+Want me to send them?
+
+[SIGN-OFF BLOCK]
+```
+(Pitch business outcomes - access to new markets, fewer support queries - not your craft, as ATA advises ([ATA](https://www.atanet.org/?p=19907)).)
+
+**LinkedIn note (<=200 chars)**
+> Hi [Name] - I'm an [EN-FR] translator for [fintech] teams. Congrats on the [country] launch; I spotted a few untranslated touchpoints worth a look. Connect?
+
+**Follow-up DM**
+> Thanks [Name]. The main gap: [checkout/email] is English-only on the [language] site. I listed 4 fixes with corrected text - want the doc?
+
+**Follow-up 1 (day 3-4)**
+```
+Hi [First name], one more detail: dates on the [language] pages use
+[MM/DD] format; [country] customers expect [DD/MM]. Small but visible.
+The spot-check doc is ready if useful.
+```
+
+**Follow-up 2 (day 7-10, value-add)**
+```
+Subject: [language] glossary for [product]
+
+Hi [First name], I started a short [EN-FR] glossary of [Product]'s key
+terms so translations stay consistent across app, site and support:
+[link]. Free to use. I can take on the remaining pages as a fixed-price
+project.
+```
+
+**Break-up**
+```
+Hi [First name], I'll stop here. The spot-check and glossary are yours.
+Good luck with the [country] launch.
+```
+
+**Response to positive reply**
+> Thank you! Doc here: [link]. To quote the rest: word count or URLs to translate, file formats (CMS export, XLIFF, JSON strings), any CAT tool/TMS you use (e.g., Crowdin, Lokalise, Phrase), and deadline. I'll return a fixed quote within 24 hours.
+
+**Supporting portfolio:** sample translations by domain (with source text you have rights to, or public-domain text); credentials/certifications actually held; CAT tool proficiency; references; a localisation QA checklist sample.
+
+**Discovery-call questions**
+1. Which markets and languages, in what order?
+2. What content: UI strings, marketing, legal, support, emails?
+3. Current process: machine translation, agency, in-house?
+4. Tools: CMS, TMS/CAT, file formats?
+5. Brand voice and terminology rules?
+6. Review process: who checks quality in-market?
+7. Volume per month and update frequency?
+
+**Proposal structure:** scope by content type; process (translation, review, QA, in-context check); tools and file formats; glossary/style guide creation; turnaround; price per word or per project, plus hourly for post-editing machine translation (MTPE); confidentiality.
+
+**Pricing considerations:** per-word for new translation, lower per-word or hourly for MTPE, minimum fee for small jobs, rush fees; specialised domains (legal, medical) justify premium only with credentials. Direct clients involve more unpaid negotiation than agencies; agencies (ProZ) remain a viable parallel path ([ProZ](https://www.proz.com/doc/4006)).
+
+**Approach basis:** ATA and ProZ direct-client guidance (target industries likely to need your specialism, pitch business outcomes, tailored outreach, references) - Expert opinion ([ATA](https://www.atanet.org/business-strategies/finding-your-first-translation-clients/), [Smartcat](https://www.smartcat.com/blog/10-steps-to-go-from-zero-clients-to-fully-booked-in-6-months/)).
+
+---
+## 6. Remote-job outreach (hiring managers, recruiters, follow-ups, referrals)
+
+These are for **employment**, not client acquisition. They complement `12_Remote_Employment_Playbook.md` (job boards, legitimacy checks, Nigeria eligibility). Principles from job-search guides: say who you are in one line, why *this* company, what you bring, a simple ask; clear subject line; don't attach your CV to the first cold message; follow-ups add something new; a first message should aim for a reply, not a referral ([scale.jobs](https://scale.jobs/blog/cold-emailing-hiring-managers-templates-2026), [Hunter job templates](https://hunter.io/templates/networking/job), [Workable](https://resources.workable.com/career-center/4-templates-for-emails-to-hiring-managers/), [SEEK](https://www.seek.com.au/career-advice/article/how-to-write-a-message-to-a-hiring-manager)). Before outreach, confirm the role is open to Nigeria-based candidates (location field "Worldwide/EMEA/Africa", or an Employer-of-Record/contractor setup); see file 12.
+
+**Note on compliance:** a one-to-one job enquiry is not a commercial marketing email, so the opt-out block isn't legally required, but keep the courtesy line ("If this isn't something you handle, no worries") and never message the same person more than 3 times.
+
+### 6.1 Cold email to a hiring manager (<120 words)
+
+```
+Subject: [role title] - [one-line proof, e.g., "resume writer, 400+ docs"]*
+
+Hi [First name],
+
+I saw [Company] is hiring a [role title] (remote, [EMEA/worldwide]).
+[Why this company - one specific line, e.g., "Your career-coaching
+product's focus on mid-career switchers is exactly the client group I
+write for."]
+
+What I'd bring: [1-2 true, specific achievements relevant to the job ad,
+e.g., "I've written [N] resumes and LinkedIn profiles for [audience]" /
+link to work samples].
+
+I've applied via [ATS/careers page] on [date]. Would you be open to a
+short chat, or is there anything I should know about what the team
+needs most?
+
+Thanks,
+[Name] | [Portfolio/LinkedIn] | Lagos, Nigeria (UTC+1, overlaps UK/EU hours)
+```
+*Use a number in the subject only if it is true and countable.
+
+### 6.2 LinkedIn connection note to a recruiter (<=200 chars)
+
+> Hi [Name] - I applied for [role] at [Company] on [date]. I'm a [title] with [specific relevant skill]; based in Nigeria, UTC+1. Would value connecting.
+
+**Follow-up DM after acceptance**
+> Thanks for connecting, [Name]. Quick question rather than a pitch: for the [role], is the team open to contractors based in Africa/EMEA, or is it limited to certain countries? Happy to share work samples if useful.
+
+**Agency recruiter (specialist remote/contract recruiters)**
+> Hi [Name] - I see you recruit [remote content/HR/ops] roles. I'm a [title] in Nigeria (UTC+1) available for [contract/full-time]. If you place candidates in Africa/EMEA, I'd be glad to be on your radar.
+(Legitimate recruiters are paid by employers and never charge candidates - file 12.)
+
+### 6.3 Follow-up after applying (day 5-7, one message only; adds something new)
+
+```
+Subject: re: [role title] application - [new item]
+
+Hi [First name],
+
+Following up on my application for [role] from [date]. Since applying I
+[put together a short sample relevant to the role, e.g., "rewrote the
+'About' section of a sample profile in your style guide" / "drafted 3
+ideas for X"]: [link].
+
+If the role is still open, I'd welcome a conversation. If it's been
+filled, I'd appreciate being kept in mind for similar roles.
+
+Thanks,
+[Name]
+```
+File 12 recommends stopping after two touches.
+
+### 6.4 Referral request (two-step: question first, ask second)
+
+**Step 1 - connection note to an employee (ideally someone already working remotely from Nigeria/Africa at the company; search LinkedIn `"[Company]" "Lagos"`)**
+> Hi [Name] - I'm exploring the [role] at [Company] and saw you work there from [Lagos/Nigeria]. Could I ask you one quick question about the team? No worries if busy.
+
+**Step 2 - after they reply/answer**
+> Thanks, that's really helpful. I've applied for [role] ([job link]) - my background is [one line]. If you feel comfortable, would you be open to referring me, or pointing me to the hiring manager? Completely fine if not - I appreciate the insight either way. Here's my [CV/LinkedIn] so you can judge: [link].
+
+Why this structure: referral asks should reference a shared connection or interest and make clear the referral is optional ([Let's Code guide](https://www.lets-code.co.in/articles/coldemailtemplates)); expecting a referral from a first message is unrealistic (first-person account summarised in search results; research inference).
+
+### 6.5 Message to a founder at a small remote startup (no posted job)
+
+```
+Subject: [specific idea] for [Company]
+
+Hi [First name],
+
+[Observation about their product/content/hiring - one line.] I'm a
+[title] who [one true relevant achievement]. I drafted [a small, useful
+piece of work related to the observation]: [link].
+
+If you're thinking about bringing someone on for [area] - contract or
+part-time - I'd love to talk. If not, I hope the draft is useful anyway.
+
+[Name] | [Portfolio] | UTC+1
+```
+
+### 6.6 Responding to a recruiter's interest
+> Thank you, [Name] - yes, I'm interested. Quick details: based in [city], Nigeria (UTC+1); available from [date]; open to [contractor/EOR] arrangements; rate expectation [range in USD - only if asked, from your own research]. Happy to talk [two time slots in their time zone].
+
+---
+
+## 7. Evidence table (what each approach is based on)
+
+| Approach | Used in libraries | Basis | Evidence type | Confidence |
+|---|---|---|---|---|
+| Short emails (~50-120 words), 3-4 touch sequences | All | Hunter (34M campaigns), Lemlist, Gong, Hunter 2025 | Self-reported vendor data, conflicting on exact length | Medium |
+| Interest / yes-no CTA on first touch | All | Gong Labs (304,174 emails, 2020; via file 03) | Vendor data | Medium |
+| One specific observation opener; avoid "I noticed" templates and creepy personal data | All | Prospeo, Mixmax, Woodpecker, Instantly | Expert opinion | Medium |
+| Website audit with 2-3 issues; Loom in 2nd-3rd touch | 4, 5, 10 | Puzzle Inbox, Quickmail, Reply.io, Notion CTA | Expert opinion / first-person | Medium |
+| Free re-edit of creator's own video | 8 | Selar, Perspective Letters, Fueler | Anecdotal / course sellers | Low-Medium |
+| Recruiter partnerships / white-label resume writing | 1 | TopResume, BountyJobs/Talent Inc press, PurpleCV, Rezi | Independently verifiable (company pages/press) | High (that model exists); Low (on terms/pricing) |
+| Content gap as pitch hook | 2 | Ahrefs, Shopify, Hunter | Expert opinion | Medium |
+| Subscribe/cart teardown for Klaviyo | 3 | Aimerce, Flatline, Klaviyo checklist, Blend | Vendor/expert | Medium |
+| PageSpeed/CWV issue as Shopify hook; duplicate-theme reassurance | 5 | Scandiweb, Upwork listings | Vendor/self-reported | Medium |
+| Funding as trigger; relevance beats congratulations | 6 | Lemlist, FirstSales, VCBacked, DataFox founder | Vendor + first-person | Medium |
+| Meta Ad Library prospecting; one ad observation | 11 | Omni Online Strategies, Hyperfx | Vendor/expert | Medium (approach); Low (claimed reply rates) |
+| Engage-before-DM; light follow-up | 9, 15 | Buffer, Metricool, Inro | Expert opinion | Medium |
+| Hiring-intent targeting for VA; trial week | 12 | Prospeo VA guide, file 08 | Vendor opinion / inference | Low-Medium |
+| Demo-first automation pitch | 13 | file 08, n8n templates, Upwork listings | Research inference | Medium |
+| Sample dashboard on public data; target department heads | 14 | The Bricks, Upwork postings | Expert opinion / verifiable postings | Medium |
+| Persuasive own profile before ghostwriting DMs | 15 | Copyblogger, Inc. | Expert opinion / journalism | Medium |
+| Pitch business outcomes for translation; expect unpaid negotiation | 16 | ATA, ProZ, Smartcat | Expert opinion (professional association) | Medium-High |
+| Compliance (CAN-SPAM, PECR, CASL, Spam Act, GDPR/UWG) | Section 2 | FTC, ICO, CRTC, ACMA (official); law-firm/vendor commentary for EU | Official documentation + expert opinion | High (US/UK/CA/AU); Medium (EU country detail) |
+
+**Conflicts between sources**
+- **Email length:** Hunter's best band is 20-39 words; Gong says <=100; Lemlist finds US readers responded slightly better to mid-length while Europe preferred <50. This file uses <120 words as a hard cap and recommends 50-90 in practice.
+- **LinkedIn note length:** the brief requested <300 characters; most 2025-2026 sources say free accounts are now capped at 200 (Premium 300) with a small monthly quota of personalised notes. Templates here are <=200.
+- **Loom placement:** some practitioners put the Loom in email 1; others ask permission first or send it in touch 2-3. This file asks permission first (yes/no CTA), then sends proactively in follow-up 2.
+- **EU cold email:** vendors disagree on Italy and Spain; all agree Germany is high-risk.
+- **Funding window:** 48-72 hours (Apollo) vs 60-90 days (FirstSales/Growth List) - all vendor claims.
+
+**Access limitations hit in this research**
+- WebFetch was blocked for nearly all hosts (hunter.io, gong.io, ico.org.uk, medium.com, and others), so all findings come from search-result extracts, not full-page reads. Official sources (FTC, ICO, CRTC, ACMA) are cited from search extracts; re-read them before relying on legal detail.
+- The shared web-search budget ran out partway through; LinkedIn's own Help Center page on invitation-note limits could not be checked.
+- No LinkedIn feed, Sales Navigator, Meta Business Manager, Klaviyo, Crunchbase Pro or other logged-in tools were accessed.
+- No real sent-email outcomes were collected for these templates; they are constructed from the cited approaches and have **not been performance-tested**. Track your own reply rates per library in `15_Prospecting_CRM_Template.xlsx`.
+
+---
+
+## 8. Sources
+
+**Official documentation**
+- FTC, CAN-SPAM Act: A Compliance Guide for Business - https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business
+- ICO, Business-to-business marketing (PECR) - https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/
+- CRTC, CASL guidance on implied consent - https://crtc.gc.ca/eng/com500/guide.htm
+- ACMA, Avoid sending spam - https://www.acma.gov.au/avoid-sending-spam
+
+**Legal commentary (expert opinion)**
+- IAPP, CASL lessons from CompuFinder - https://iapp.org/news/a/risky-business-to-business-communications-casl-lessons-from-the-compufinder-case
+- Harper James, B2B marketing and GDPR - https://harperjames.co.uk/article/b2b-marketing-and-gdpr-the-basics/
+- LegalVision AU, Oneflare Spam Act lessons - https://legalvision.com.au/oneflare-spam-act-lessons-for-business-owners
+- Overloop, B2B cold email Germany GDPR - https://overloop.com/blog/b2b-cold-email-germany-gdpr-compliance
+- Lemlist help, GDPR and cold emailing - https://help.lemlist.com/en/articles/10213662-gdpr-and-cold-emailing-what-you-need-to-know
+- Prospeo, GDPR cold email B2B - https://prospeo.io/s/gdpr-cold-email-b2b
+
+**Cold email data (vendor)**
+- Hunter, cold email word count - https://hunter.io/blog/cold-email-word-count
+- Hunter, State of Cold Email 2025 - https://hunter.io/the-state-of-cold-email-2025
+- Lemlist, cold email length - https://www.lemlist.com/blog/cold-email-length
+- Gong, does cold email still work - https://www.gong.io/resources/labs/does-cold-email-even-work-any-more-heres-what-the-data-says/
+- Gong Labs, interest CTA (via file 03) - https://www.gong.io/blog/this-surprising-cold-email-cta-will-help-you-book-a-lot-more-meetings
+
+**Personalisation**
+- Prospeo, personalised first lines - https://prospeo.io/s/personalized-first-lines
+- Mixmax, opening lines - https://www.mixmax.com/blog/best-cold-email-opening-lines/
+- Woodpecker, personalised outreach - https://woodpecker.co/blog/how-to-make-cold-outreach-feel-personalized/
+- Instantly, personalising without being creepy - https://instantly.ai/blog/how-to-personalize-cold-email-subject-lines-at-scale-without-looking-creepy/
+
+**LinkedIn limits**
+- Hublead, LinkedIn character limits 2026 - https://www.hublead.io/linkedin-character-limit
+- Quickmail, connection message limit - https://quickmail.com/linkedin-connection-message-character-limit
+- Lemlist help, LinkedIn limits - https://help.lemlist.com/en/articles/8514157-linkedin-connection-requests-limits-best-practices-avoiding-restrictions
+
+**Service-specific**
+- Resume/B2B: TopResume partnerships - https://au.topresume.com/partnerships ; TopResume outplacement - https://www.topresume.com/outplacement ; Talent Inc/BountyJobs press - https://pages.talentinc.com/press-2018-10-16 ; PurpleCV partners - https://purplecv.co.uk/contact/partners ; Rezi white-label - https://www.rezi.ai/posts/how-organizations-increase-revenue-with-rezi-white-labeling ; Randstad professional branding - https://www.randstadenterprise.com/solutions/talent-transition/professional-branding/
+- Content/SEO: Ahrefs content gap - https://ahrefs.com/blog/content-gap-analysis ; Shopify content gap - https://www.shopify.com/blog/content-gap-analysis ; Hunter SEO tactics - https://hunter.io/blog/three-tactics-and-templates-to-land-seo-clients/ ; Overloop content playbook - https://overloop.com/playbooks/content-marketing
+- Email marketing: Klaviyo flow audit checklist - https://klaviyo.com/blog/the-complete-checklist-audit-your-flows ; Aimerce Klaviyo audits - https://newsletter.aimerce.ai/p/we-audited-500-klaviyo-accounts-this-is-how-i-audit-klaviyo-flows ; Flatline - https://www.flatlineagency.com/blog/klaviyo-audit-revenue/ ; Blend Commerce audit pricing - https://blendcommerce.com/pages/klaviyo-audit ; Fiverr Klaviyo audit gig - https://www.fiverr.com/ma_ramzan/audit-your-klaviyo-account
+- Web design: Puzzle Inbox - https://puzzleinbox.com/blog/cold-email-for-web-design-agencies ; Quickmail web design templates - https://quickmail.com/cold-email/templates/web-design-templates ; Reply.io web design template - https://reply.io/email-templates/web-design-cold-email-template/ ; Notion CTA examples - https://unimaio.notion.site/6-CTAs-and-no-brainer-offers-examples-for-web-design-and-similar-design-services-05ed6695f75e4628b3a9d44505ef394e ; Skool Loom post (self-reported) - https://www.skool.com/agencyworld/how-im-getting-15-reply-rates-with-loom-outreach-exact-breakdown
+- Shopify: Scandiweb performance - https://scandiweb.com/shopify-services/performance-optimization ; Upwork CWV listing - https://www.upwork.com/services/product/development-it-a-faster-shopify-store-with-core-web-vitals-fixes-2119811164069864184
+- Startups: Lemlist funding signals - https://www.lemlist.com/blog/funding-rounds-as-buying-intent-signals ; FirstSales - https://firstsales.io/blog/funding-round-cold-email/ ; VCBacked - https://www.vcbacked.co/blog/how-to-sell-to-startups-that-just-raised-funding ; DataFox founder (Medium) - https://medium.com/datafox-intelligence/i-received-over-60-sales-emails-when-we-raised-funding-here-s-why-none-resonated-46fad296c957
+- Design: Dribbble - https://dribbble.com/resources/cold-emailing-templates ; Lemlist graphic design - https://www.lemlist.com/blog/graphic-design-cold-email-templates ; Reply.io graphic design - https://reply.io/email-templates/cold-email-template-for-graphic-design/ ; Wave - https://www.waveapps.com/freelancing/cold-pitch-templates
+- Video/podcast: Selar Re-Edit Method - https://selar.com/freescript ; Perspective Letters - https://perspective-letters.beehiiv.com/p/the-formula-for-landing-editing-clients ; Fueler - https://www.fueler.io/blog/how-to-get-your-first-video-editing-client ; Victor Tosky - https://victortosky.substack.com/p/the-blueprint-to-landing-your-first ; Notetracks - https://notetracks.com/blog/how-to-successfully-find-podcast-clients-8-proven-strategies-for-editors ; ClickUp podcast editor - https://clickup.com/p/small-business/how-to-get-clients-for-podcast-editor
+- Social: Metricool cold DM - https://metricool.com/cold-dm-on-social-media/ ; Buffer DMs - https://buffer.com/resources/direct-messages-networking/ ; Inro - https://www.inro.social/blog/how-to-get-your-dm-noticed-on-instagram-2025-best-practices
+- Paid ads: Omni Online Strategies - https://omnionlinestrategies.com/blog/marketing-agencies-meta-ad-library-new-clients ; https://omnionlinestrategies.com/blog/personalize-cold-outreach-meta-ad-creative ; https://omnionlinestrategies.com/blog/consultants-meta-ad-data-identify-pitch-moment ; Hyperfx - https://www.hyperfx.ai/recipes/meta-ads-library-lead-gen-workflow
+- VA: Prospeo VA templates - https://prospeo.io/s/virtual-assistant-cold-email-template ; Reply.io VA - https://reply.io/email-templates/cold-email-template-for-virtual-assistant/
+- Automation: n8n workflow 7532 - https://n8n.io/workflows/7532-cold-email-outreach-personalized-by-business-with-gmail-google-sheet-and-gemini/ ; Upwork n8n migration listing - https://www.upwork.com/services/product/development-it-your-zapier-or-make-automations-migrated-to-n8n-and-a-lower-monthly-bill-2088826089813840586 ; BetOnAI pricing - https://betonai.net/ai-automation-pricing-2027-what-to-charge-n8n-make-zapier-ai-agents/ ; Upwork In-Demand Skills 2026 - https://upwork.com/research/in-demand-skills-2026
+- Data: The Bricks - https://www.thebricks.com/resources/guide-how-to-get-power-bi-projects ; https://www.thebricks.com/resources/guide-how-to-become-power-bi-freelancer ; Upwork Power BI jobs - https://www.upwork.com/freelance-jobs/microsoft-power-bi/
+- Ghostwriting: Copyblogger - https://copyblogger.com/get-clients-on-linkedin/ ; Inc. - https://www.inc.com/sam-blum/linkedin-ghostwriters-can-help-you-go-viral-but-youre-not-off-the-hook.html ; LigoSocial - https://ligosocial.com/blog/linkedin-ghostwriter-cost ; DEV rates - https://dev.to/edward_berg_49b842f7dac9e/linkedin-ghostwriting-rates-in-2026-what-to-charge-and-how-to-land-clients-who-actually-pay-it-5f8
+- Translation: ATA first clients - https://www.atanet.org/business-strategies/finding-your-first-translation-clients/ ; ATA direct clients - https://www.atanet.org/?p=19907 ; ProZ - https://www.proz.com/doc/4006 ; Smartcat - https://www.smartcat.com/blog/10-steps-to-go-from-zero-clients-to-fully-booked-in-6-months/ ; Bloomberry 5M jobs - https://bloomberry.com/blog/i-analyzed-5m-freelancing-jobs-to-see-what-jobs-are-being-replaced-by-ai/
+- Remote jobs: scale.jobs - https://scale.jobs/blog/cold-emailing-hiring-managers-templates-2026 ; Hunter job templates - https://hunter.io/templates/networking/job ; Workable - https://resources.workable.com/career-center/4-templates-for-emails-to-hiring-managers/ ; SEEK - https://www.seek.com.au/career-advice/article/how-to-write-a-message-to-a-hiring-manager ; Let's Code - https://www.lets-code.co.in/articles/coldemailtemplates
+
+**Internal cross-references:** `03_Cold_Email_Intelligence_Playbook.md` (benchmarks, Gong CTA data), `08_Industry_Specific_Client_Acquisition.md` (category theses, price evidence), `12_Remote_Employment_Playbook.md` (job boards, Nigeria eligibility).
