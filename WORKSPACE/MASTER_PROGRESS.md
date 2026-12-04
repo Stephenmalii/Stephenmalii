@@ -6,7 +6,7 @@ Each agent edits ONLY its own section (replace the lines under its heading). Coo
 - Started 2026-12-04. 10 workers launched in parallel.
 
 ## Agent 01 Story/Emotional
-- Status: started (5 tracks: all commercial -> E; sourcing F alternatives)
+- Status: DONE. 5 assigned = 5 E; 5 F alternatives downloaded (Kevin MacLeod, CC BY 4.0). See Agent_01_Story_Emotional/REPORT.md
 
 ## Agent 02 Funny/Comedy
 - Status: DONE. 6 requested, 9 MP3s downloaded (5 class B + 4 class F alts), 2 class E (Frolic/Curb theme, Yakety Sax). See Agent_02_Funny_Comedy/REPORT.md
@@ -18,7 +18,7 @@ Each agent edits ONLY its own section (replace the lines under its heading). Coo
 - Status: DONE. 7 requested items all class E; 7 legal alternatives downloaded (class F: 5 Mixkit, 2 incompetech CC BY). See Agent_04_Educational_Informational/REPORT.md
 
 ## Agent 05 Motivational
-- Status: in progress (started; 5 items, expected class E, searching legal alternatives)
+- Status: DONE — 5 requested = 5 class E (Supervillain artist unverified, low confidence); 5 class F alternatives downloaded (4 incompetech CC BY 4.0, 1 Mixkit free). See Agent_05_Motivational/REPORT.md
 
 ## Agent 06 Sad/Calm
 - Status: DONE - 7 E (Sweetly identity unverified), 1 skipped (Another Love -> Agent 01), 7 F alternatives downloaded (incompetech CC BY 4.0)
@@ -33,5 +33,5 @@ Each agent edits ONLY its own section (replace the lines under its heading). Coo
 - Status: in progress (started; searching Mixkit + Openverse)
 
 ## Agent 10 SFX Transitions/Cinematic
-- Status: in progress (started; reusing screened CC0 starter files + searching Mixkit/Openverse)
+- Status: DONE. 7/7 items found, 24 files downloaded (22 class A, 2 class B CC BY violin). See Agent_10_Sound_Effects_B/REPORT.md
 
