@@ -15,19 +15,19 @@ Each agent edits ONLY its own section (replace the lines under its heading). Coo
 - Status: DONE - 3 items: 3 E (copyrighted), 3 F alts downloaded (Kevin MacLeod CC BY 4.0). See Agent_03_Text_Reels/REPORT.md
 
 ## Agent 04 Educational/Informational
-- Status: in progress (verifying 7 items, sourcing alternatives)
+- Status: DONE. 7 requested items all class E; 7 legal alternatives downloaded (class F: 5 Mixkit, 2 incompetech CC BY). See Agent_04_Educational_Informational/REPORT.md
 
 ## Agent 05 Motivational
 - Status: in progress (started; 5 items, expected class E, searching legal alternatives)
 
 ## Agent 06 Sad/Calm
-- Status: in progress (verifying 7 tracks, sourcing alternatives)
+- Status: DONE - 7 E (Sweetly identity unverified), 1 skipped (Another Love -> Agent 01), 7 F alternatives downloaded (incompetech CC BY 4.0)
 
 ## Agent 07 Day in Life/Reflective
-- Status: in progress (verifying 5 tracks, sourcing alternatives)
+- Status: DONE. 5 requested -> 5 class E (commercial). 5 alternatives downloaded (class F: 4 Mixkit, 1 incompetech CC BY). See Agent_07_Lifestyle_Reflective/REPORT.md
 
 ## Agent 08 Seasonal
-- Status: in progress (started; searching incompetech/Mixkit for Christmas jazz)
+- Status: DONE. 8 downloaded (5 Mixkit class A, 3 Kevin MacLeod CC BY class B); "Snowy Christmas Jazz Night" not found (G), Mixkit substitutes noted. See Agent_08_Seasonal/REPORT.md
 
 ## Agent 09 SFX Attention/Comedy
 - Status: in progress (started; searching Mixkit + Openverse)
