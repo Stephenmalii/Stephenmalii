@@ -80,6 +80,8 @@ for adir in sorted(WS.glob("Agent_*")):
                         rel = str(dest.relative_to(LIB))
                         seen[h] = rel
                         it["final_path"] = rel
+        if not fn and str(it.get("status","")).lower()=="downloaded":
+            it["status"] = "Found (summary row; see files)"
         rows.append(it)
 
 # ---------- CSV ----------

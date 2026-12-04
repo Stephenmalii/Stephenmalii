@@ -28,3 +28,5 @@ Network test from this container, 2026-12-04:
 - (Agent 01) mixkit.co/license/ licence text is JS-loaded (not readable via curl); musicbrainz.org is blocked (403).
 - [Agent 10] Mixkit SFX real download URL is in the modal: GET mixkit.co/free-sound-effects/download/<id>/ -> data-download--modal-url-value (usually .wav, sometimes .mp3; guessing .wav can 403). Search pages parse well: item-id + item-grid-card__title + duration.
 - [Agent 10] api.openverse.org returned Cloudflare challenge (403) with UA "Mozilla/5.0" and 429 with helper UA at 17:40 UTC. freesound.org/search/?q=...&f=license:"Creative Commons 0" (or "Attribution") works directly; sound page shows licence link + duration; previews at cdn.freesound.org/previews/<x>/<id>_<user>-hq.mp3.
+- Agent 09: Freesound search HTML (https://freesound.org/search/?q=term) works without login and avoids Openverse 429s; sound pages show licence + cdn.freesound.org HQ preview URL.
+- Agent 09: Mixkit SFX real download URL is in https://mixkit.co/free-sound-effects/download/<id>/ (mostly assets.mixkit.co/active_storage/sfx/<id>/<id>.wav, some only .mp3).

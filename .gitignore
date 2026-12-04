@@ -1,2 +1,43 @@
 # Staging downloads stay local; only the coordinated library is committed
 WORKSPACE/*/downloads/
+# Mixkit licence forbids redistributing items on their own, and this repo is public.
+# These files are re-downloaded locally by fetch_mixkit.sh.
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/05 - Educational/Midnight Funk - Michael Ramir C. (alt for Billie Jean).mp3
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/05 - Educational/Sweet September - Arulo (alt for Like That).mp3
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/05 - Educational/Sleepy Cat - Alejandro Magana (alt for Feeling Blue).mp3
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/06 - Informational/Hip-Hop Beat - Mauro Urbina (alt for Not Like Us).mp3
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/06 - Informational/Cyberpunk City - Alejandro Magana (alt for New Computers).mp3
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/07 - Motivational/Just Keep Walking - Michael Ramir C. (alt for 1901).mp3
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/10 - Day in the Life/Summer Fun - Ahjay Stelino (alt for Africa).mp3
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/10 - Day in the Life/Slow Pop - Arulo (alt for I Wanna Be Yours).mp3
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/10 - Day in the Life/Eyes in the Puddle - Arulo (alt for Space Cadet).mp3
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/11 - Deep and Reflective/Vastness - Andrew Ev (alt for Dimensions).mp3
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/12 - Seasonal Business Templates/Christmas Jazz - Diego Nava.mp3
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/12 - Seasonal Business Templates/Winter Wind - Diego Nava.mp3
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/12 - Seasonal Business Templates/Cold Day - Diego Nava.mp3
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/12 - Seasonal Business Templates/Tinsel and Mistletoe - Ahjay Stelino.mp3
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/12 - Seasonal Business Templates/Lounging By Moonlight - Ahjay Stelino.mp3
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Bonk - Cartoon Dazzle Hit and Birds (Mixkit).wav
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Sad Trombone - Sad Game Over Trombone (Mixkit).wav
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Sad Trombone - Slow Sad Trombone Fail (Mixkit).wav
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Sad Trombone - Trombone Disappoint (Mixkit).wav
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Tada - Ta-Da Orchestral (Mixkit).wav
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Tada - Successful Horns Fanfare (Mixkit).wav
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Tada - Trumpet Fanfare (Mixkit).wav
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Impact - Big Cinematic Impact (Mixkit).mp3
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Impact - Epic Movie Impact (Mixkit).wav
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Camera Shutter - Shutter Click (Mixkit).wav
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Camera Shutter - Nikon DSLR Shutter (Mixkit).wav
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Camera Shutter - Digital Shutter (Mixkit).wav
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Deep Whoosh - Cinematic Deep Impact (Mixkit).mp3
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Glitch - Intro Text Glitch (Mixkit).wav
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Glitch - Digital Glitch Break (Mixkit).wav
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Glitch - Short Glitch (Mixkit).wav
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Pop Click - Hard Pop Click (Mixkit).wav
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Pop Click - Long Pop (Mixkit).wav
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Pop Click - Classic Click (Mixkit).wav
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Keyboard Typing - Short Continuous 3.9s (Mixkit).wav
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Keyboard Typing - Medium Laptop 10.5s (Mixkit).wav
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Keyboard Typing - Medium Laptop 19.6s (Mixkit).wav
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Riser - Cinematic Synth Riser (Mixkit).wav
+/SOCIAL MEDIA MUSIC AND SOUND LIBRARY/13 - Sound Effects/Riser - Short Cinematic Trailer Riser (Mixkit).wav
