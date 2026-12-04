@@ -1,0 +1,65 @@
+service,category,market_demand(1-5),buyer_purchasing_power(1-5),ease_of_entry(1-5),competition(1-5 where 5=very crowded),portfolio_requirement(Low/Med/High),advertised_price_range_usd,price_evidence_url,recurring_potential(1-5),international_accessibility_from_nigeria(1-5),cold_email_suitability(1-5),time_to_first_client(Fast/Medium/Slow),ai_exposure(Low/Med/High; High = price pressure),scalability(1-5),beginner_friendly(Y/N),partnership_sellable(Y/N),remote_employment_suitable(Y/N),notes
+Content/SEO writing,A Writing,3,3,5,5,Med,"$15-40/hr median (another Upwork page: $15-80, most $30-50) [advertised]",https://www.upwork.com/hire/content-writers/cost/,4,5,3,Fast,High,3,Y,Y,Y,Writing posts -33% (Bloomberry); earnings -5.2% relative (Hui et al.)
+Copywriting (web/ads),A Writing,3,4,4,5,Med,$20-30 entry; $30-50 mid; $50-150/hr expert [advertised],https://www.upwork.com/hire/copywriters/cost/,3,5,4,Medium,High,3,Y,Y,N,"Sell conversion outcomes, not words"
+Email copywriting,A Writing,4,4,4,4,Med,not verified in this run,,5,5,4,Medium,Med,3,Y,Y,Y,Pairs with Klaviyo flows (F)
+LinkedIn ghostwriting,A Writing,4,4,4,4,Med,"$35/post Fiverr to $83-625/post agencies; freelancer ~$800/mo [reported, vendor survey]",https://ligosocial.com/blog/linkedin-ghostwriter-cost,5,5,4,Medium,Med,3,Y,Y,N,Best writing upsell from resume/LinkedIn profile work
+Ghostwriting (books/long-form),A Writing,2,4,3,4,High,not verified in this run,,2,4,2,Slow,Med,2,N,N,N,Long sales cycle
+YouTube/short-form scriptwriting,A Writing,4,2,5,4,Low,$15-80/script posted budgets; listings from $25-35 [posted/advertised],https://www.upwork.com/hire/youtube-scriptwriters/,5,5,3,Fast,High,3,Y,N,Y,Faceless YouTube searches +488% (Fiverr Fall 2025)
+Ad scriptwriting (UGC/video ads),A Writing,4,4,4,3,Med,not verified in this run,,4,5,4,Medium,Med,3,Y,Y,N,AI UGC video ads searches +265% (Fiverr 2026)
+Newsletter writing,A Writing,3,3,4,4,Med,not verified in this run,,5,5,4,Medium,High,3,Y,Y,N,Reply to their newsletter as legit first contact
+Technical writing,A Writing,3,4,3,3,High,$20-45/hr median [advertised],https://www.upwork.com/hire/technical-writers/cost/,4,5,3,Medium,Med,3,N,Y,Y,Needs product/domain understanding
+Grant/proposal writing,A Writing,3,4,3,3,Med,$35 / $60 / $125/hr tiers; $100-500 fixed per application posted [advertised/posted],https://www.upwork.com/hire/grant-writers/cost/,3,3,4,Medium,Med,2,N,Y,Y,US/UK funder knowledge needed; work as drafting partner
+UX writing,A Writing,2,4,2,2,High,not verified in this run,,3,4,2,Slow,Med,2,N,Y,Y,Usually bundled with product design
+Editing/proofreading,A Writing,2,2,5,5,Low,Proofreader $18-35/hr; copy editor $20-40/hr [advertised],https://www.upwork.com/hire/proofreaders/cost/,2,5,2,Fast,High,2,Y,Y,Y,Heavy AI price pressure
+Speechwriting,A Writing,1,4,2,2,High,not verified in this run,,1,3,2,Slow,Med,1,N,N,N,Referral-driven
+Product descriptions,A Writing,2,2,5,5,Low,not verified in this run,,3,5,3,Fast,High,3,Y,Y,N,Highly automatable
+WordPress website build/redesign,B Websites,4,3,4,5,Med,$15-28/hr median [advertised],https://www.upwork.com/hire/wordpress-developers/cost/,3,5,5,Medium,Med,3,Y,Y,Y,Audit-led cold email; web design posts +10% (Bloomberry)
+Wix/Squarespace sites,B Websites,3,2,5,5,Low,not verified in this run,,2,5,4,Fast,High,2,Y,Y,N,AI builders compete directly
+Shopify store build/dev,B Websites,4,4,4,4,Med,$15-29/hr median global; US $27-59/hr [advertised],https://www.upwork.com/hire/shopify-developers/cost/,4,5,4,Medium,Med,3,Y,Y,Y,E-commerce mgmt +130% (Upwork 2026)
+Webflow/Framer sites,B Websites,3,4,3,3,High,"Webflow $20-45/hr median (other Upwork page $30-140) [advertised, conflicting]",https://www.upwork.com/hire/webflow-freelancers/cost/,3,5,4,Medium,Med,3,N,Y,Y,Framer price not verified
+Landing pages,B Websites,4,3,4,4,Med,not verified in this run,,3,5,5,Fast,Med,3,Y,Y,N,Target Meta Ad Library advertisers
+Booking/appointment websites,B Websites,4,3,4,3,Med,not verified in this run,,4,5,5,Medium,Med,3,Y,Y,N,Clinics/salons; pairs with automation
+Website maintenance retainer,B Websites,3,3,4,3,Low,"$50-150+/mo freelance; agency $95-1,075/mo [advertised]",https://www.wpbeginner.com/wordpress-maintenance/wordpress-maintenance-costs-how-much-should-you-pay/,5,5,4,Medium,Low,4,Y,Y,N,Best recurring add-on to any build
+Site speed optimisation,B Websites,3,3,3,3,Low,not verified in this run,,2,5,5,Fast,Low,3,Y,Y,N,PageSpeed screenshot is the door-opener
+Custom web development (agency-scale),B Websites,3,5,2,4,High,"Agencies $100-149/hr; most projects <$10k, mean $38,105 [reported]",https://clutch.co/web-designers/pricing,3,4,3,Slow,Med,4,N,Y,Y,Clutch review data
+Mobile app development,C Apps,3,4,2,5,High,$18-39/hr median [advertised],https://www.upwork.com/en-gb/hire/mobile-app-developers/cost/,4,5,2,Slow,Med,3,N,Y,Y,Global price competition
+No-code apps (Bubble/FlutterFlow),C Apps,3,3,4,3,Med,$15/hr (forum offer) to $120/hr (Contra) [anecdotal listings],https://contra.com/s/bbXAb2N2-flutterflow-dev,3,5,3,Medium,Med,3,Y,Y,N,Fastest MVP path for founders
+AI app / AI integration dev,C Apps,5,4,3,3,Med,Advanced AI work $100+/hr per Upwork guide [advertised],https://www.upwork.com/resources/upwork-hourly-rates,4,5,3,Medium,Low,4,N,Y,Y,AI integration +178% (Upwork 2026)
+API integration,C Apps,4,4,3,3,Med,not verified in this run,,4,5,3,Medium,Low,3,N,Y,Y,
+SaaS development,C Apps,3,5,1,4,High,not verified in this run,,5,4,2,Slow,Med,4,N,Y,Y,
+CRM development/customisation,C Apps,3,4,3,3,Med,not verified in this run,,4,5,3,Medium,Low,3,N,Y,Y,HubSpot/GoHighLevel
+Logo design,D Design,3,2,5,5,Med,"$25-75/hr, most $35-50 [advertised]",https://www.upwork.com/hire/logo-designers/cost/,1,5,2,Fast,High,2,Y,Y,N,Image-AI effect ~2.1% fewer jobs (Hui et al.)
+Brand identity,D Design,3,4,3,4,High,not verified in this run,,2,5,3,Medium,Med,2,N,Y,N,
+Social media graphics,D Design,4,2,5,5,Low,Graphic designer median $15-35/hr [advertised],https://www.upwork.com/en-gb/hire/graphic-designers/cost/,5,5,3,Fast,High,3,Y,Y,Y,Graphic design posts +8% (Bloomberry)
+Ad creatives (static/performance),D Design,4,4,4,4,Med,not verified in this run,,5,5,4,Medium,Med,4,Y,Y,Y,Use Meta Ad Library for stale-ad signals
+Pitch/presentation decks,D Design,3,4,4,3,Med,not verified in this run,,2,5,4,Medium,Med,2,Y,Y,N,Trigger: fundraising announcements
+UI/UX design (Figma),D Design,4,4,2,4,High,not verified in this run,,3,5,3,Slow,Med,3,N,Y,Y,
+YouTube video editing,E Video,5,3,4,4,Med,not verified in this run,,5,4,4,Fast,Med,3,Y,Y,Y,Video posts +39% (Bloomberry)
+Short-form clipping (Reels/Shorts/TikTok),E Video,5,3,5,5,Low,not verified in this run,,5,4,5,Fast,Med,3,Y,Y,Y,Recut-their-video outreach
+AI video / AI UGC creation,E Video,5,3,4,3,Med,not verified in this run,,4,4,4,Medium,Low,4,Y,Y,N,AI video creators +66% (Fiverr 2025); AI UGC fastest-growing AI search (Upwork Jul 2026)
+Motion graphics / 2D animation,E Video,3,4,2,3,High,not verified in this run,,3,4,3,Slow,Med,3,N,Y,Y,
+Podcast editing,E Video,3,3,4,4,Low,not verified in this run,,5,4,4,Fast,High,3,Y,Y,Y,RSS feed owner email is a public contact
+Voice-over,E Video,2,3,3,4,Med,not verified in this run,,2,3,2,Medium,High,2,N,N,N,AI voice substitution
+Social media management,F Marketing,4,3,5,5,Low,not verified in this run,,5,5,3,Fast,Med,3,Y,Y,Y,
+Meta/Google ads management,F Marketing,4,4,2,4,High,not verified in this run,,5,4,3,Slow,Low,4,N,Y,Y,Trust to handle ad spend needed
+SEO services,F Marketing,3,4,3,5,Med,not verified in this run,,5,5,4,Medium,Med,3,N,Y,Y,
+Klaviyo email marketing,F Marketing,4,4,3,3,Med,"Posted $25-60, $40-91, $60-100/hr; $1,300 fixed flow [posted budgets]",https://www.upwork.com/freelance-jobs/apply/Klaviyo-Ecommerce-Consultant-Account-Audit-Revenue-Optimization_~022076808521013442426/,5,5,5,Medium,Med,4,Y,Y,Y,Signup teardown outreach
+Lead generation (list building),F Marketing,4,3,4,5,Low,not verified in this run,,4,5,3,Fast,High,3,Y,Y,Y,
+General virtual assistant,G VA/Ops,4,2,5,5,Low,Entry/admin roles ~$10-20/hr per Upwork guide [advertised],https://www.upwork.com/resources/upwork-hourly-rates,5,5,2,Fast,Med,2,Y,Y,Y,VA 'consistently strong' (Upwork 2026)
+Executive assistant,G VA/Ops,3,4,3,3,Med,not verified in this run,,5,4,2,Medium,Med,2,N,N,Y,Time-zone overlap required
+Customer support,G VA/Ops,2,2,5,5,Low,not verified in this run,,4,4,2,Fast,High,2,Y,Y,Y,Customer service posts -16% (Bloomberry)
+Appointment setting/SDR,G VA/Ops,4,3,4,4,Low,not verified in this run,,4,3,3,Medium,Med,3,Y,Y,Y,US-hours phone work
+Recruitment assistant (sourcing/screening),G VA/Ops,3,3,4,3,Low,not verified in this run,,5,5,3,Fast,Med,3,Y,Y,Y,Direct transfer from resume-writing skill
+E-commerce store management,G VA/Ops,5,3,4,4,Low,not verified in this run,,5,5,4,Medium,Med,3,Y,Y,Y,E-commerce mgmt +130% (Upwork 2026)
+Bookkeeping,G VA/Ops,3,3,2,3,Med,not verified in this run,,5,3,3,Medium,Med,3,N,Y,Y,Country-specific tax rules
+Zapier/Make/n8n automation,H AI/Automation,5,4,3,3,Med,"~$500-2,000 per workflow; $2,000-8,000 multi-app [expert opinion, low confidence]",https://betonai.net/ai-automation-pricing-2027-what-to-charge-n8n-make-zapier-ai-agents/,4,5,5,Medium,Low,4,Y,Y,Y,AI automation searches +136% (Fiverr Fall 2025)
+AI chatbot / AI support bot,H AI/Automation,5,4,3,3,Med,"$47-270/hr [advertised, Fiverr guide]",https://www.fiverr.com/resources/guides/costs/chatbot-developer,4,5,4,Medium,Low,4,Y,Y,Y,Chatbot dev +71% (Upwork 2026)
+AI agents build,H AI/Automation,5,5,2,3,High,not verified in this run,,4,5,3,Slow,Low,5,N,Y,Y,"AI agent searches +18,347% (Fiverr Spring 2025, low base)"
+AI consulting/implementation,H AI/Automation,4,5,2,3,High,Strategic/AI work $100+/hr per Upwork guide [advertised],https://www.upwork.com/resources/upwork-hourly-rates,3,4,3,Slow,Low,3,N,Y,N,Needs credibility
+Data analysis / Power BI,I Specialist,4,4,3,3,Med,not verified in this run,,4,5,3,Medium,Med,3,N,Y,Y,Data analytics 'consistently strong' (Upwork 2026)
+Excel automation,I Specialist,3,3,4,4,Low,not verified in this run,,3,5,3,Fast,Med,3,Y,Y,Y,
+Translation/localisation,I Specialist,2,3,4,4,Low,not verified in this run,,3,4,2,Medium,High,2,N,Y,Y,Translation posts -19% (Bloomberry)
+"Resume/career services (CV, LinkedIn, interview prep)",I Specialist,3,3,5,5,Med,not verified in this run,,2,5,3,Fast,High,2,Y,Y,N,User's core skill; niche by destination country/profession
+Business plans / financial modelling,I Specialist,3,4,3,4,Med,not verified in this run,,1,4,3,Medium,High,2,N,Y,N,
+HR consulting (SMB),I Specialist,3,4,2,3,High,not verified in this run,,3,3,3,Slow,Med,2,N,Y,Y,Credentials (CIPD/SHRM) help
+Online tutoring/training,I Specialist,3,3,4,4,Low,not verified in this run,,5,3,2,Medium,Low,2,Y,N,Y,Platform country eligibility not verified
