@@ -16,3 +16,7 @@ Network test from this container, 2026-12-04:
 | jamendo, uppbeat, youtube audio library | blocked | SKIP |
 
 ## Agent discoveries
+- mixkit.co: Stock Music licence text is at https://mixkit.co/license/modal/musicFree/ (commercial OK, no attribution; NOT for TV/radio, video games, CDs/DVDs; no remixing into music-only tracks). Track metadata is in JSON-LD on tag pages e.g. /free-stock-music/tag/christmas/ (Agent 08)
+- api.openverse.org returned a Cloudflare "Just a moment" challenge at ~17:40 on 2026-12-04 (Agent 08) - treat as blocked if it persists
+- [Agent 03] incompetech.com/music/royalty-free/pieces.json = full catalogue metadata (instruments, bpm, feel, description) - great for mood-matching alternatives. Openverse API returned non-JSON at ~17:35 (rate limit?).
+- incompetech full catalogue JSON: https://incompetech.com/music/royalty-free/pieces.json (title, filename, isrc, bpm, feel, instruments); track page = index.html?isrc=<ISRC>. Scheming Weasel exists only as "Scheming Weasel faster.mp3"/"slower.mp3". (Agent 02)

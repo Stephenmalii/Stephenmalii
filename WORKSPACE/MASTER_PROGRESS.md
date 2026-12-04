@@ -9,10 +9,10 @@ Each agent edits ONLY its own section (replace the lines under its heading). Coo
 - Status: started (5 tracks: all commercial -> E; sourcing F alternatives)
 
 ## Agent 02 Funny/Comedy
-- Status: in progress (incompetech Funny Moments downloads + comedy alternatives)
+- Status: DONE. 6 requested, 9 MP3s downloaded (5 class B + 4 class F alts), 2 class E (Frolic/Curb theme, Yakety Sax). See Agent_02_Funny_Comedy/REPORT.md
 
 ## Agent 03 Text Reels
-- Status: in progress (verifying 3 items, fetching alternatives)
+- Status: DONE - 3 items: 3 E (copyrighted), 3 F alts downloaded (Kevin MacLeod CC BY 4.0). See Agent_03_Text_Reels/REPORT.md
 
 ## Agent 04 Educational/Informational
 - Status: in progress (verifying 7 items, sourcing alternatives)
