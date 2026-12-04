@@ -43,7 +43,7 @@ No accounts were logged into or out of. No credentials were seen. No CAPTCHAs or
 | — | CRM template | 15 (xlsx) | Done | 30 required columns + fit score + deal value; dropdowns; auto follow-up dates; dashboard; suppression list; activity log; demo sheet |
 | 10 | Tools | 16 (xlsx) | Done | 97 tools; about 40% with checked prices (others marked "could not verify") |
 | — | Daily workflow / 30-day plan | 17, 18 | Done | Synthesised from 03–13 |
-| — | Source database | 19 (xlsx) | Done | About 245 unique URLs, deduplicated, with evidence type and confidence |
+| — | Source database | 19 (xlsx) | Done | 328 unique URLs, deduplicated, with evidence type and confidence |
 
 Supporting data is in `_sources/`: per-workstream source logs, `skill_matrix.csv`, `tools.csv`, `tools_notes.md` (the $0/$30/$100 stacks) and `live_demos.csv`. The build scripts are in `_build/`. To regenerate the Excel files, run `python3 _build/build_xlsx.py` and `python3 _build/build_crm.py`.
 

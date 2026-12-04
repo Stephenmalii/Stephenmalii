@@ -3,7 +3,7 @@
 **Prepared for:** a Nigeria-based freelancer whose main skill is resume writing, who wants international clients (US, UK, Canada, Australia, Europe) and remote employment.
 **Research dates:** 3–4 December 2026.
 **Scope:** files 02–20 in this folder. This report summarises them, settles conflicts between them, and gives the final recommendations.
-**Sources:** about 245 unique URLs, recorded in `19_Research_Source_Database.xlsx`.
+**Sources:** 328 unique URLs, recorded in `19_Research_Source_Database.xlsx`.
 
 > **How to read this report.** Each claim is tagged by type: **[E]** evidence with a source in the linked file; **[V]** vendor or self-reported data (directional only); **[R]** our recommendation or inference. Prices were checked on 2026-12-03, mostly through search-result extracts of the official pages, and should be re-checked before you pay or publish. Nothing in this project contacted anyone, sent anything, applied anywhere, or bought anything.
 
