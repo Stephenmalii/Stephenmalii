@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""prep-design — turn a design reference (screenshot or full-page PDF) into
+one-page summary.md + at most two small images, so Claude reads those
+instead of the raw file.
+
+  prep-design <image-or-pdf> [--out DIR] [--detail TOP:BOTTOM] [--no-detail]
+
+  --detail 0.2:0.45   crop for the 2nd image, as fractions of page height
+                      (default: the section with the most text)
+Output: <file>.prep/summary.md, overview.jpg, detail.jpg (optional)
+"""
+import argparse, json, os, shutil, sys, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _imgkit as K
+
+OVERVIEW_MAX = 1280   # long edge of overview.jpg
+DETAIL_MAX = 1000     # long edge of detail.jpg
+WORK_W = 1000         # analysis width
+
+
+def rasterise(src, tmp):
+    """Return (raster_path, pdf_text or None, page_count)."""
+    if not src.lower().endswith(".pdf"):
+        return src, None, 1
+    pdir = os.path.join(tmp, "pages")
+    h = K.helper("tsvision")
+    if h:
+        info = json.loads(K.run([h, "pdf", src, pdir, "1600"]).stdout)
+        files = [p["file"] for p in info["pages"]]
+        text = open(os.path.join(pdir, "text.txt")).read() if info["textChars"] else None
+    elif K.have("pdftoppm"):
+        os.makedirs(pdir, exist_ok=True)
+        K.run(["pdftoppm", "-png", "-scale-to-x", "1600", "-scale-to-y", "-1", src, os.path.join(pdir, "page")])
+        files = sorted(os.path.join(pdir, f) for f in os.listdir(pdir) if f.endswith(".png"))
+        text = K.run(["pdftotext", "-layout", src, "-"]).stdout if K.have("pdftotext") else None
+        text = text if text and text.strip() else None
+    else:
+        sys.exit("Need the compiled tsvision helper (macOS) or pdftoppm to read PDFs.")
+    if len(files) == 1:
+        return files[0], text, 1
+    # stack pages into one tall raster
+    imgs = [K.load(f, width=1600, tmp=tmp) for f in files]
+    W = imgs[0].w
+    rgb = bytearray().join(i.rgb for i in imgs if i.w == W)
+    stacked = K.Img(W, len(rgb) // (W * 3), rgb)
+    bmp = os.path.join(tmp, "stacked.bmp")
+    K.write_bmp(bmp, stacked)
+    png = K.convert(bmp, os.path.join(tmp, "stacked.png"))
+    return png, text, len(files)
+
+
+def clip(s, n):
+    s = " ".join(s.split())
+    return s if len(s) <= n else s[:n - 1] + "…"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("src")
+    ap.add_argument("--out")
+    ap.add_argument("--detail")
+    ap.add_argument("--no-detail", action="store_true")
+    a = ap.parse_args()
+
+    src = os.path.abspath(a.src)
+    out = a.out or os.path.splitext(src)[0] + ".prep"
+    os.makedirs(out, exist_ok=True)
+    tmp = tempfile.mkdtemp(prefix="tsprep")
+    raw_bytes = os.path.getsize(src)
+
+    raster, pdf_text, pages = rasterise(src, tmp)
+    W0, H0 = K.size(raster)
+    work = K.load(raster, width=min(WORK_W, W0), tmp=tmp)
+    small = K.load(raster, width=160, tmp=tmp)
+    sy = work.h / small.h
+
+    pal = K.palette(work, 8)
+    secs = [(round(y0 * sy), round(y1 * sy), c) for y0, y1, c in K.bands(small)]
+    secs[-1] = (secs[-1][0], work.h, secs[-1][2])
+
+    lines = K.ocr(raster)
+    fc = K.faces(raster)
+
+    # --- assign OCR lines to sections; estimate relative text size ---
+    by_sec = [[] for _ in secs]
+    hs = sorted(l["h"] for l in lines or [] if l["h"] > 0)
+    med = hs[len(hs) // 2] if hs else 0
+    for l in sorted(lines or [], key=lambda l: (round(l["y"], 3), l["x"])):
+        yc = (l["y"] + l["h"] / 2) * work.h
+        i = next((i for i, (y0, y1, _) in enumerate(secs) if y0 <= yc < y1), len(secs) - 1)
+        by_sec[i].append(l)
+
+    # --- image 1: overview (tall pages folded into columns) ---
+    folded, cols = K.fold(work)
+    ov = os.path.join(out, "overview.jpg")
+    ow, oh = K.save_jpeg(folded, ov, OVERVIEW_MAX, tmp)
+
+    # --- image 2: detail crop of the busiest section (skip if overview is already near full size) ---
+    det = None
+    near_full = cols == 1 and ow >= 0.8 * min(W0, OVERVIEW_MAX)
+    if not a.no_detail and not near_full and len(secs) > 1:
+        if a.detail:
+            f0, f1 = (float(v) for v in a.detail.split(":"))
+            y0, y1 = int(f0 * work.h), int(f1 * work.h)
+        else:
+            # busiest section by text; without OCR, the tallest non-hero section
+            score = (lambda i: sum(len(l["text"]) for l in by_sec[i])) if lines else \
+                    (lambda i: (secs[i][1] - secs[i][0]) * (i > 0))
+            i = max(range(len(secs)), key=score)
+            y0, y1 = secs[i][0], secs[i][1]
+        y1 = min(work.h, max(y1, y0 + int(work.w * 0.45)), y0 + int(work.w * 0.9))   # roughly landscape
+        det = os.path.join(out, "detail.jpg")
+        dw, dh = K.save_jpeg(work.crop_rows(y0, y1), det, DETAIL_MAX, tmp)
+        det_range = (y0 / work.h, y1 / work.h)
+
+    # --- summary.md (kept to ~one page) ---
+    scale_css = W0 / 1440 if W0 > 1600 else 1.0   # retina screenshots are often 2-3x CSS px
+    md = [f"# Design prep: {os.path.basename(src)}",
+          f"Source: {W0}×{H0}px" + (f", {pages} PDF page(s)" if src.lower().endswith('.pdf') else "")
+          + f", {raw_bytes // 1024} KB. Reading it raw would cost ≈{raw_cost(W0, H0, pages):,} tokens.",
+          f"Images: `overview.jpg` {ow}×{oh} (≈{K.est_tokens(ow, oh):,} tok, {cols} column(s), top→bottom then left→right)"
+          + (f"; `detail.jpg` {dw}×{dh} (≈{K.est_tokens(dw, dh):,} tok, page {det_range[0]:.0%}–{det_range[1]:.0%})" if det else ""),
+          "",
+          "## Palette (share of pixels)",
+          " · ".join(f"`{c}` {p}%" for c, p in pal),
+          "",
+          "## Sections, top → bottom"]
+    budget = 40
+    for i, (y0, y1, bg) in enumerate(secs):
+        ls = by_sec[i]
+        big = [l for l in ls if med and l["h"] >= 1.6 * med]
+        md.append(f"**{i + 1}. {y0 / work.h:.0%}–{y1 / work.h:.0%}** bg `{bg}`, {len(ls)} text line(s)"
+                  + (f", headline ≈{round(max(l['h'] for l in big) * H0 / scale_css * 0.75)}px" if big else ""))
+        for l in ls[:max(2, min(8, budget))]:
+            tag = "H " if l in big else "  "
+            md.append(f"    {tag}{clip(l['text'], 90)}")
+            budget -= 1
+        if len(ls) > 8:
+            md.append(f"    … {len(ls) - 8} more line(s) (see text.txt)")
+    if pdf_text and not lines:
+        tl = [clip(t, 90) for t in pdf_text.splitlines() if t.strip()]
+        md += ["", f"## PDF text layer ({len(tl)} lines, first 15)"] + [f"    {t}" for t in tl[:15]]
+    if lines is None and not pdf_text:
+        md += ["", "_OCR unavailable here (needs macOS Vision helper or tesseract) — text not extracted._"]
+    if fc:
+        md += ["", f"## People: {len(fc['faces'])} face(s), {len(fc['people'])} person box(es)"]
+        for f in fc["faces"][:6]:
+            md.append(f"    face at x {f['x']:.0%}, y {f['y']:.0%}, {f['w']:.0%} wide")
+    md += ["", "_All text lines (exact OCR / PDF text) are in `text.txt`. "
+           "Open the raw file only to check a detail the images can't show._"]
+    open(os.path.join(out, "summary.md"), "w").write("\n".join(md) + "\n")
+
+    with open(os.path.join(out, "text.txt"), "w") as f:
+        if pdf_text:
+            f.write("# PDF text layer\n" + pdf_text + "\n")
+        if lines:
+            f.write("# OCR, top→bottom (y%, x%, text)\n")
+            for i, ls in enumerate(by_sec):
+                f.write(f"\n## Section {i + 1}\n")
+                for l in ls:
+                    f.write(f"{l['y']:.3f}\t{l['x']:.2f}\t{l['text']}\n")
+
+    after = K.est_tokens(ow, oh) + (K.est_tokens(dw, dh) if det else 0) + len("\n".join(md)) // 4
+    print(json.dumps({"out": out, "summary": os.path.join(out, "summary.md"),
+                      "images": [ov] + ([det] if det else []),
+                      "tokens_raw": raw_cost(W0, H0, pages), "tokens_prepped": after}))
+    shutil.rmtree(tmp, ignore_errors=True)
+
+
+def raw_cost(W, H, pages):
+    """What Claude would spend reading this the usual way: one image if it fits,
+    otherwise the tall page cut into ~3.6:1 slices read one by one (as on Aug 31)."""
+    if H <= W * 1.5:
+        return K.est_tokens(W, H) * pages if pages > 1 else K.est_tokens(W, H)
+    slice_h = W / 3.6
+    n = -(-H // slice_h)
+    return int(n * K.est_tokens(W, slice_h))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""prep-video — summarise a video so Claude reads one page + at most two
+contact sheets instead of many separate frames.
+
+  prep-video <video> [--out DIR] [--range 4.5-7.0] [--frames 12] [--no-transcript]
+
+  --range A-B      2nd image: a close-up sheet of that time range (seconds),
+                   e.g. to check one animation beat
+  --frames N       tiles on the overview sheet (default: one per scene, max 16)
+Output: <name>.vprep/ summary.md, sheet.jpg, range.jpg (with --range),
+        scenes.tsv, silences.tsv, transcript.txt (when Whisper is installed)
+Needs ffmpeg (brew install ffmpeg). Transcripts: whisper-cpp (brew install
+whisper-cpp + a model in ~/.claude/token-saver/models/) or openai-whisper.
+"""
+import argparse, glob, json, math, os, re, shutil, subprocess, sys, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _imgkit as K
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SHEET_MAX = 1280
+FONTS = ["/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/System/Library/Fonts/Supplemental/Arial.ttf",
+         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+         "C:/Windows/Fonts/arialbd.ttf", "C:/Windows/Fonts/arial.ttf", "C:/Windows/Fonts/segoeui.ttf"]
+
+
+def ff(args, **kw):
+    return subprocess.run(["ffmpeg", "-hide_banner", "-nostdin"] + args, capture_output=True, text=True,
+                          encoding="utf-8", errors="replace", **kw)
+
+
+def probe(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", path],
+                         capture_output=True, text=True, check=True, encoding="utf-8", errors="replace").stdout
+    return json.loads(out)
+
+
+def ts(t):
+    m, s = divmod(t, 60)
+    return f"{int(m)}:{s:04.1f}"
+
+
+def scenes(path, threshold):
+    r = ff(["-i", path, "-an", "-vf", f"scale=320:-2,select='gt(scene,{threshold})',showinfo", "-f", "null", "-"])
+    return [float(m) for m in re.findall(r"pts_time:([\d.]+)", r.stderr)]
+
+
+def silences(path, db=-35, dur=0.5):
+    r = ff(["-i", path, "-vn", "-af", f"silencedetect=noise={db}dB:d={dur}", "-f", "null", "-"])
+    starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", r.stderr)]
+    ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r.stderr)]
+    return list(zip(starts, ends + [None] * (len(starts) - len(ends))))
+
+
+def loudness(path):
+    r = ff(["-i", path, "-vn", "-af", "volumedetect", "-f", "null", "-"])
+    mean = re.search(r"mean_volume: ([-\d.]+)", r.stderr)
+    peak = re.search(r"max_volume: ([-\d.]+)", r.stderr)
+    return (float(mean.group(1)) if mean else None, float(peak.group(1)) if peak else None)
+
+
+def grab(path, t, dst, width, label):
+    font = next((f for f in FONTS if os.path.exists(f)), None)
+    base = ["-ss", f"{t:.3f}", "-i", path, "-frames:v", "1", "-q:v", "3", "-y"]
+    vf = f"scale={width}:-2"
+    if font:
+        txt = label.replace(":", r"\:")
+        fontarg = font.replace("\\", "/").replace(":", r"\:")   # Windows C:/... must escape the colon
+        lab = (f",drawtext=fontfile='{fontarg}':text='{txt}':x=6:y=6:fontsize={max(12, width // 22)}"
+               ":fontcolor=white:box=1:boxcolor=black@0.6:boxborderw=4")
+        if ff(base + ["-vf", vf + lab, dst]).returncode == 0:
+            return dst
+    ff(base + ["-vf", vf, dst])   # ffmpeg without freetype: no label
+    return dst
+
+
+def sheet(path, times, dst, width, tmp, portrait):
+    cols = min(len(times), 6 if portrait else 4)
+    rows = math.ceil(len(times) / cols)
+    frames = []
+    for i, t in enumerate(times):
+        f = os.path.join(tmp, f"{os.path.basename(dst)}_{i:03d}.jpg")
+        grab(path, t, f, width, ts(t))
+        if os.path.exists(f):
+            frames.append(f)
+    # pad to a full grid with blank tiles so tile doesn't drop the last row
+    fw, fh = K.size(frames[0])
+    for j in range(len(frames), cols * rows):
+        ff(["-y", "-f", "lavfi", "-i", f"color=c=white:s={fw}x{fh}", "-frames:v", "1",
+            os.path.join(tmp, f"{os.path.basename(dst)}_{j:03d}.jpg")])
+    r = ff(["-y", "-i", os.path.join(tmp, f"{os.path.basename(dst)}_%03d.jpg"),
+            "-vf", f"tile={cols}x{rows}:padding=6:color=white,scale='min({SHEET_MAX},iw)':-2",
+            "-frames:v", "1", "-q:v", "3", dst])
+    if r.returncode:
+        sys.exit("ffmpeg tile failed: " + r.stderr[-300:])
+    return K.size(dst), cols, rows
+
+
+def transcript(path, tmp):
+    """Return [(start, end, text)] or None. Tries whisper-cpp, then openai-whisper."""
+    wav = os.path.join(tmp, "audio.wav")
+    if ff(["-y", "-i", path, "-vn", "-ac", "1", "-ar", "16000", wav]).returncode:
+        return None
+    models = sorted(glob.glob(os.path.join(ROOT, "models", "*.bin")))
+    cli = shutil.which("whisper-cli") or shutil.which("whisper-cpp")
+    if cli and models:
+        base = os.path.join(tmp, "tr")
+        subprocess.run([cli, "-m", models[0], "-f", wav, "-osrt", "-of", base], capture_output=True)
+        srt = base + ".srt"
+    elif shutil.which("whisper"):
+        subprocess.run(["whisper", wav, "--model", "base", "--output_format", "srt", "--output_dir", tmp],
+                       capture_output=True)
+        srt = os.path.join(tmp, "audio.srt")
+    else:
+        return None
+    if not os.path.exists(srt):
+        return None
+    out = []
+    for block in open(srt, encoding="utf-8", errors="replace").read().strip().split("\n\n"):
+        L = block.splitlines()
+        m = re.match(r"(\d+):(\d+):(\d+)[,.](\d+) --> (\d+):(\d+):(\d+)[,.](\d+)", L[1] if len(L) > 1 else "")
+        if m:
+            g = [int(x) for x in m.groups()]
+            out.append((g[0] * 3600 + g[1] * 60 + g[2] + g[3] / 1000, g[4] * 3600 + g[5] * 60 + g[6] + g[7] / 1000,
+                        " ".join(L[2:]).strip()))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("src")
+    ap.add_argument("--out")
+    ap.add_argument("--range")
+    ap.add_argument("--frames", type=int)
+    ap.add_argument("--scene", type=float, default=0.3, help="scene-change sensitivity (lower = more cuts)")
+    ap.add_argument("--no-transcript", action="store_true")
+    a = ap.parse_args()
+    if not shutil.which("ffmpeg"):
+        sys.exit("prep-video needs ffmpeg: brew install ffmpeg (macOS) / winget install Gyan.FFmpeg (Windows) / apt install ffmpeg")
+
+    src = os.path.abspath(a.src)
+    out = a.out or os.path.splitext(src)[0] + ".vprep"
+    os.makedirs(out, exist_ok=True)
+    tmp = tempfile.mkdtemp(prefix="tsvid")
+
+    info = probe(src)
+    v = next((s for s in info["streams"] if s["codec_type"] == "video"), None)
+    au = next((s for s in info["streams"] if s["codec_type"] == "audio"), None)
+    if not v:
+        sys.exit("no video stream")
+    dur = float(info["format"].get("duration") or v.get("duration") or 0)
+    W, H = int(v["width"]), int(v["height"])
+    rot = abs(int((v.get("tags") or {}).get("rotate", 0) or 0))
+    if rot in (90, 270):
+        W, H = H, W
+    num, den = (v.get("avg_frame_rate") or "0/1").split("/")
+    fps = float(num) / float(den) if float(den) else 0
+    portrait = H > W
+
+    cuts = scenes(src, a.scene)
+    shots = [0.0] + [c for c in cuts if c > 0.2]
+    sil = silences(src) if au else []
+    mean_db, peak_db = loudness(src) if au else (None, None)
+
+    # overview tiles: a frame just inside each shot; evenly spaced if few/many shots
+    n = a.frames or (len(shots) if 3 <= len(shots) <= 16 else min(16, max(6, round(dur / 2))))
+    if not a.frames and 3 <= len(shots) <= 16:
+        ends = shots[1:] + [dur]
+        times = [min(s + 0.4 * (e - s), s + 1.0) for s, e in zip(shots, ends)]
+    else:
+        times = [dur * (i + 0.5) / n for i in range(n)]
+    tile_w = 320 if portrait else 480
+    (sw, sh), cols, rows = sheet(src, times, os.path.join(out, "sheet.jpg"), tile_w, tmp, portrait)
+
+    rng = None
+    if a.range:
+        r0, r1 = (float(x) for x in a.range.split("-"))
+        k = 8 if portrait else 12
+        rtimes = [r0 + (r1 - r0) * i / (k - 1) for i in range(k)]
+        (rw, rh), rc, rr = sheet(src, rtimes, os.path.join(out, "range.jpg"), 360 if portrait else 520, tmp, portrait)
+        rng = (r0, r1, rw, rh, rtimes)
+
+    tr = None if a.no_transcript or not au else transcript(src, tmp)
+
+    # ---- files with full detail ----
+    with open(os.path.join(out, "scenes.tsv"), "w", encoding="utf-8") as f:
+        f.write("start\tend\tlength\n")
+        for s, e in zip(shots, shots[1:] + [dur]):
+            f.write(f"{s:.2f}\t{e:.2f}\t{e - s:.2f}\n")
+    with open(os.path.join(out, "silences.tsv"), "w", encoding="utf-8") as f:
+        f.write("start\tend\tlength\n")
+        for s, e in sil:
+            f.write(f"{s:.2f}\t{(e if e is not None else dur):.2f}\t{(e if e is not None else dur) - s:.2f}\n")
+    if tr:
+        with open(os.path.join(out, "transcript.txt"), "w", encoding="utf-8") as f:
+            for s, e, t in tr:
+                f.write(f"[{ts(s)}–{ts(e)}] {t}\n")
+
+    # ---- summary.md ----
+    raw = raw_cost(len(shots), dur, W, H)
+    md = [f"# Video prep: {os.path.basename(src)}",
+          f"{W}×{H}{' (portrait)' if portrait else ''}, {fps:.3g} fps, {ts(dur)} ({dur:.2f}s), "
+          f"{v.get('codec_name')}, {os.path.getsize(src) // 1024:,} KB"
+          + (f"; audio {au.get('codec_name')} {au.get('channels')}ch {au.get('sample_rate')} Hz" if au else "; no audio"),
+          f"`sheet.jpg` {sw}×{sh} (≈{K.est_tokens(sw, sh):,} tok): {len(times)} frames, {cols}×{rows}, "
+          "left→right then down, each stamped with its time",
+          ]
+    if rng:
+        md.append(f"`range.jpg` {rng[2]}×{rng[3]} (≈{K.est_tokens(rng[2], rng[3]):,} tok): {ts(rng[0])}–{ts(rng[1])} "
+                  f"every {(rng[1] - rng[0]) / (len(rng[4]) - 1):.2f}s")
+    md += ["", f"## Shots: {len(shots)} (cut sensitivity {a.scene})"]
+    for i, (s, e) in enumerate(zip(shots[:20], (shots[1:] + [dur])[:20])):
+        md.append(f"    {i + 1:>2}. {ts(s)}–{ts(e)}  ({e - s:.1f}s)")
+    if len(shots) > 20:
+        md.append(f"    … {len(shots) - 20} more in scenes.tsv")
+    if au:
+        total = sum(((e if e is not None else dur) - s) for s, e in sil)
+        md += ["", f"## Audio: mean {mean_db} dB, peak {peak_db} dB"
+               + (" ⚠ clipping" if peak_db is not None and peak_db >= -0.1 else "")
+               + f"; {len(sil)} silent gap(s) ≥0.5s totalling {total:.1f}s"]
+        for s, e in sorted(sil, key=lambda p: -((p[1] or dur) - p[0]))[:8]:
+            md.append(f"    {ts(s)}–{ts(e if e is not None else dur)}  ({(e or dur) - s:.1f}s)")
+    if tr:
+        words = sum(len(t.split()) for _, _, t in tr)
+        md += ["", f"## Transcript: {len(tr)} lines, {words} words ({words / max(dur / 60, 1e-6):.0f} wpm) — full text in transcript.txt"]
+        for s, e, t in tr[:18]:
+            md.append(f"    [{ts(s)}] {t[:100]}")
+        if len(tr) > 18:
+            md.append(f"    … {len(tr) - 18} more lines")
+    elif au and not a.no_transcript:
+        md += ["", "_No transcript: install whisper-cpp and a model (see README) to get one._"]
+    md += ["", "_For a closer look at one moment, rerun with `--range START-END` rather than pulling single frames._"]
+    open(os.path.join(out, "summary.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
+
+    after = K.est_tokens(sw, sh) + (K.est_tokens(rng[2], rng[3]) if rng else 0) + len("\n".join(md)) // 4
+    print(json.dumps({"out": out, "summary": os.path.join(out, "summary.md"),
+                      "images": [os.path.join(out, "sheet.jpg")] + ([os.path.join(out, "range.jpg")] if rng else []),
+                      "tokens_raw": raw, "tokens_prepped": after}))
+    shutil.rmtree(tmp, ignore_errors=True)
+
+
+def raw_cost(n_shots, dur, W, H):
+    """The usual way: a full-size frame per shot, or one every 2s when there are few cuts."""
+    n = max(n_shots, math.ceil(dur / 2))
+    return n * K.est_tokens(W, H)
+
+
+if __name__ == "__main__":
+    main()

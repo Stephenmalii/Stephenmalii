@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""prep-preview — check a web page (local HTML file or URL) without a
+screenshot-and-scroll loop. Renders it once, reads the DOM, and saves a
+one-page summary.md + at most two images.
+
+  prep-preview <file.html|URL> [--out DIR] [--width 1440] [--mobile]
+
+  --mobile   also render at 390px wide as the 2nd image
+Output: <name>.preview/summary.md, desktop.jpg, mobile.jpg (optional)
+"""
+import argparse, json, os, shutil, subprocess, sys, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _imgkit as K
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPORT_JS = os.path.join(HERE, "page_report.js")
+IMG_MAX = 1280
+
+
+def render(target, png, width):
+    h = K.helper("tssnap")
+    if h:
+        args = [h, target, png, str(width), REPORT_JS]
+    elif K.have("node"):
+        args = ["node", os.path.join(HERE, "_snap_playwright.mjs"), target, png, str(width), REPORT_JS]
+    else:
+        sys.exit("Need the compiled tssnap helper (macOS) or node + playwright.")
+    p = subprocess.run(args, capture_output=True, text=True, timeout=90)
+    last = [l for l in p.stdout.splitlines() if l.startswith("{")]
+    if not last:
+        sys.exit(f"render failed: {p.stderr.strip()[:300]}")
+    rep = json.loads(last[-1])
+    if "loadError" in rep:
+        sys.exit("page did not load: " + rep["loadError"])
+    return rep
+
+
+def clip(s, n):
+    s = " ".join(str(s).split())
+    return s if len(s) <= n else s[:n - 1] + "…"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("target")
+    ap.add_argument("--out")
+    ap.add_argument("--width", type=int, default=1440)
+    ap.add_argument("--mobile", action="store_true")
+    a = ap.parse_args()
+
+    is_url = a.target.startswith(("http://", "https://", "file://"))
+    target = a.target if is_url else os.path.abspath(a.target)
+    base = "page" if is_url else os.path.splitext(os.path.basename(target))[0]
+    out = a.out or (os.path.join(os.getcwd(), base + ".preview") if is_url else os.path.splitext(target)[0] + ".preview")
+    os.makedirs(out, exist_ok=True)
+    tmp = tempfile.mkdtemp(prefix="tsprev")
+
+    shots = [("desktop", a.width)] + ([("mobile", 390)] if a.mobile else [])
+    md_imgs, reports, tok_imgs, raw_shots = [], {}, 0, 0
+    for name, w in shots:
+        png = os.path.join(tmp, name + ".png")
+        rep = reports[name] = render(target, png, w)
+        img = K.load(png, width=min(w, 1000) if name == "desktop" else w, tmp=tmp)
+        folded, cols = K.fold(img)
+        jpg = os.path.join(out, name + ".jpg")
+        jw, jh = K.save_jpeg(folded, jpg, IMG_MAX, tmp)
+        t = K.est_tokens(jw, jh)
+        tok_imgs += t
+        # the old way: 800x450 browser-pane screenshots, one per viewport-height of scrolling
+        raw_shots += -(-rep.get("height", 900) * 800 // w // 450)
+        md_imgs.append(f"`{name}.jpg` {jw}×{jh} (≈{t:,} tok; {w}px viewport, page {rep.get('height')}px tall, {cols} column(s))")
+
+    d = reports["desktop"]
+    md = [f"# Page check: {clip(d.get('title') or base, 60)}",
+          f"Target: {a.target}",
+          "Images: " + "; ".join(md_imgs),
+          ""]
+    if d.get("errors"):
+        md += ["## ⚠ Errors"] + [f"- {clip(e, 110)}" for e in d["errors"]] + [""]
+    bad = [i for i in d.get("images", []) if not i["ok"]]
+    md += [f"## Images: {len(d.get('images', []))} <img>, {len(bad)} failed to load"]
+    for i in (bad + [i for i in d.get("images", []) if i["ok"]])[:10]:
+        md.append(f"- {'✗' if not i['ok'] else '✓'} {i['src']}  natural {i['natural']} shown {i['shown']}")
+    for b in d.get("bgImages", [])[:4]:
+        md.append(f"- bg {b}")
+    md += ["", "## Fonts by role (family size/weight × count) — >1 entry per role = inconsistency"]
+    for role, combos in d.get("fonts", {}).items():
+        md.append(f"- **{role}**: " + "; ".join(f"{k} ×{v['n']}" for k, v in list(combos.items())[:4])
+                  + (" ⚠" if len(combos) > 1 and role not in ("a", "li") else ""))
+    md += ["", "## Headings (position down the page)"] + [f"- {h}" for h in d.get("headings", [])[:14]]
+    md += ["", f"## Links ({len(d.get('links', []))})"]
+    for l in d.get("links", [])[:16]:
+        md.append(f"- “{l['text']}” → {clip(l['href'], 80)}")
+    for name in reports:
+        ov = reports[name].get("overflow")
+        if ov:
+            md += ["", f"## ⚠ Horizontal overflow at {reports[name].get('viewport')}px"] + [f"- {o}" for o in ov]
+    md += ["", "_Fonts, links, image loads and overflow above are measured from the DOM, so trust them over the picture._"]
+    open(os.path.join(out, "summary.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
+    json.dump(reports, open(os.path.join(out, "report.json"), "w", encoding="utf-8"), indent=1)
+
+    after = tok_imgs + len("\n".join(md)) // 4
+    before = raw_shots * K.est_tokens(800, 450)
+    print(json.dumps({"out": out, "summary": os.path.join(out, "summary.md"),
+                      "images": [os.path.join(out, n + ".jpg") for n, _ in shots],
+                      "tokens_raw": before, "screenshots_replaced": raw_shots, "tokens_prepped": after}))
+    shutil.rmtree(tmp, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    main()

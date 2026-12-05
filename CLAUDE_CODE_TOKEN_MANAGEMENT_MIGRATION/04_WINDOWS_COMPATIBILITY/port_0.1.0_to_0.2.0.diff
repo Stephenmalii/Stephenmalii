@@ -1,0 +1,713 @@
+diff -ruN 03_CONFIGURATION_FILES/original_configuration_files/token-saver/.claude-plugin/plugin.json 05_INSTALLATION/token-saver/.claude-plugin/plugin.json
+--- 03_CONFIGURATION_FILES/original_configuration_files/token-saver/.claude-plugin/plugin.json	2026-12-05 16:23:00.310977613 +0000
++++ 05_INSTALLATION/token-saver/.claude-plugin/plugin.json	2026-12-05 16:23:20.826400337 +0000
+@@ -1 +1 @@
+-{ "name": "token-saver", "version": "0.1.0", "description": "Prep heavy design references and page checks locally (Apple Vision, PDFKit, WebKit) so Claude reads a one-page summary and at most two small images." }
++{ "name": "token-saver", "version": "0.2.0", "description": "Prep heavy design references, page checks and videos locally (macOS: Apple Vision/PDFKit/WebKit; Windows/Linux: Windows OCR or tesseract, poppler, Playwright, ffmpeg) so Claude reads a one-page summary and at most two small images." }
+diff -ruN 03_CONFIGURATION_FILES/original_configuration_files/token-saver/README.md 05_INSTALLATION/token-saver/README.md
+--- 03_CONFIGURATION_FILES/original_configuration_files/token-saver/README.md	2026-12-05 16:23:00.311207309 +0000
++++ 05_INSTALLATION/token-saver/README.md	2026-12-05 16:26:40.397505283 +0000
+@@ -1,18 +1,38 @@
+-# token-saver
++# token-saver 0.2.0 (cross-platform)
+ 
+-Makes your Mac do the heavy reading for free, so Claude reads a one-page summary and at most two small images.
++Makes your computer do the heavy reading for free, so Claude reads a one-page summary and at most two small images.
++0.2.0 is the cross-platform port of the original macOS-only 0.1.0 (kept unchanged in
++`03_CONFIGURATION_FILES/original_configuration_files/token-saver`). Behaviour on macOS is the same as 0.1.0.
++
++| Command | Use it for | macOS built-ins | Windows / Linux tools |
++| --- | --- | --- | --- |
++| `bin/prep-design <png/jpg/pdf>` | design screenshots and full-page PDF snapshots you want replicated | Vision (text + faces), PDFKit, sips | ffmpeg/ffprobe; OCR: Windows OCR (`bin/winocr.ps1`) or tesseract; PDFs: Poppler (pdftoppm/pdftotext) |
++| `bin/prep-preview <file.html or URL> [--mobile]` | checking a page Claude built: fonts per role, links, broken images, overflow, console errors | WebKit | Node.js + Playwright Chromium |
++| `bin/prep-video <video> [--range 4-7]` | footage to edit, or a motion-graphics render to check: shots, silent gaps, loudness, transcript, one timestamped contact sheet (+ a close-up sheet of a time range) | ffmpeg, optional whisper-cpp | same |
+ 
+-| Command | Use it for | Built-ins used |
+-| --- | --- | --- |
+-| `bin/prep-design <png/jpg/pdf>` | design screenshots and full-page PDF snapshots you want replicated | Vision (text + faces), PDFKit, sips |
+-| `bin/prep-preview <file.html or URL> [--mobile]` | checking a page Claude built: fonts per role, links, broken images, overflow, console errors | WebKit |
+-| `bin/prep-video <video> [--range 4-7]` | footage to edit, or a motion-graphics render to check: shots, silent gaps, loudness, transcript, one timestamped contact sheet (+ a close-up sheet of a time range) | ffmpeg, optional whisper-cpp |
++Outputs go beside the input: `name.prep/` (summary.md, overview.jpg, detail.jpg, text.txt), `name.preview/` (summary.md, desktop.jpg, mobile.jpg, report.json) or `name.vprep/` (summary.md, sheet.jpg, range.jpg, scenes.tsv, silences.tsv, transcript.txt).
+ 
+-Outputs go beside the input: `name.prep/` (summary.md, overview.jpg, detail.jpg, text.txt) , `name.preview/` (summary.md, desktop.jpg, mobile.jpg, report.json) or `name.vprep/` (summary.md, sheet.jpg, range.jpg, scenes.tsv, silences.tsv, transcript.txt).
++The mod part (`hooks/register.ts`) adds a short "token rules" section to Claude's instructions and, the first time Claude goes to Read a raw PDF or a >300 KB image, sends back the prep command instead (a second Read goes through).
++`classic-hooks/token_saver_hooks.py` does the same two things with ordinary settings.json hooks, for Claude Code builds that cannot load the mod (use one or the other, never both).
+ 
+-Video needs `brew install ffmpeg`. Transcripts (optional): `brew install whisper-cpp`, then download a model once:
+-`mkdir -p ~/.claude/token-saver/models && curl -L -o ~/.claude/token-saver/models/ggml-base.en.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin`
++On Windows run the scripts as `python "<folder>/bin/prep-design" <file>` (Windows does not run `#!` scripts); the token rules already spell them that way.
+ 
+-The mod part (`hooks/register.ts`) adds a short "token rules" section to Claude's instructions and, the first time Claude goes to Read a raw PDF or a >300 KB image, sends back the prep command instead (a second Read goes through).
++## Install
++
++**Windows 10/11** (PowerShell, not as admin), from this folder:
++```powershell
++powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1              # report missing tools
++powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -InstallDeps # also winget/npm-install them
++powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Mode Classic # fallback without the mod engine
++```
++Tools (winget IDs): Python `Python.Python.3.12` (required), ffmpeg `Gyan.FFmpeg`, Poppler `oschwartz10612.Poppler`, Tesseract `UB-Mannheim.TesseractOCR` (only if Windows OCR is unavailable), Node.js `OpenJS.NodeJS.LTS` + `npm install playwright` and `npx playwright install chromium` inside `%USERPROFILE%\.claude\token-saver`.
++
++**macOS**: `bash install.sh` (needs Xcode Command Line Tools; `brew install ffmpeg` for video).
++
++**Linux**: copy the folder to `~/.claude/token-saver`, `chmod +x bin/prep-*`, install ffmpeg, poppler-utils, tesseract-ocr, and Node + Playwright, then add the folder to `env.CLAUDE_CODE_PLUGIN_DIRS` in `~/.claude/settings.json` (`:`-separated).
++
++Transcripts (optional, all systems): whisper-cpp (`whisper-cli` on PATH) plus a model in `<folder>/models/`, e.g.
++`https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin` (~140 MB), or `pip install openai-whisper`.
+ 
+-Install: `bash install.sh` (macOS, needs Xcode Command Line Tools). Remove: delete `~/.claude/token-saver` and its `CLAUDE_CODE_PLUGIN_DIRS` entry in `~/.claude/settings.json`.
++## Remove
++Windows: `uninstall.ps1 [-RemoveFolder]`. macOS/Linux: delete `~/.claude/token-saver` and its `CLAUDE_CODE_PLUGIN_DIRS` entry (backup: `settings.json.bak-token-saver`).
+diff -ruN 03_CONFIGURATION_FILES/original_configuration_files/token-saver/bin/_imgkit.py 05_INSTALLATION/token-saver/bin/_imgkit.py
+--- 03_CONFIGURATION_FILES/original_configuration_files/token-saver/bin/_imgkit.py	2026-12-05 16:23:00.311003967 +0000
++++ 05_INSTALLATION/token-saver/bin/_imgkit.py	2026-12-05 16:23:41.866976942 +0000
+@@ -3,6 +3,8 @@
+ On macOS it uses built-ins: `sips` for resizing/format conversion and the
+ compiled Swift helpers in ../swift (Apple Vision, PDFKit, WebKit).
+ Elsewhere it falls back to ffmpeg / pdftoppm / tesseract when present.
++On Windows, OCR first tries the built-in Windows OCR engine (Windows.Media.Ocr,
++through winocr.ps1 in this folder), then tesseract.  [0.2.0 cross-platform port]
+ Pixel work (palette, section bands, folding, cropping) is done on BMP files
+ in pure Python so nothing else is needed.
+ """
+@@ -11,13 +13,30 @@
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ SWIFT_BIN = os.path.join(os.path.dirname(HERE), "swift", "build")
+ IS_MAC = sys.platform == "darwin"
++IS_WIN = os.name == "nt"
++
++
++def _which(cmd):
++    p = shutil.which(cmd)
++    if p or not IS_WIN:
++        return p
++    # winget/installer default locations that are often not on PATH
++    for c in (rf"C:\Program Files\Tesseract-OCR\{cmd}.exe",
++              rf"C:\Program Files (x86)\Tesseract-OCR\{cmd}.exe"):
++        if os.path.exists(c):
++            return c
++    return None
+ 
+ 
+ def have(cmd):
+-    return shutil.which(cmd) is not None
++    return _which(cmd) is not None
+ 
+ 
+ def run(args, **kw):
++    if args and not os.path.isabs(args[0]) and _which(args[0]):
++        args = [_which(args[0])] + list(args[1:])
++    kw.setdefault("encoding", "utf-8")
++    kw.setdefault("errors", "replace")
+     return subprocess.run(args, check=True, capture_output=True, text=True, **kw)
+ 
+ 
+@@ -241,6 +260,10 @@
+     h = helper("tsvision")
+     if h:
+         return json.loads(run([h, "ocr", path]).stdout)
++    if IS_WIN:
++        lines = winocr(path)
++        if lines is not None:
++            return lines
+     if have("tesseract"):
+         W, H = size(path)
+         out = run(["tesseract", path, "-", "tsv"]).stdout.splitlines()[1:]
+@@ -259,6 +282,22 @@
+     return None
+ 
+ 
++def winocr(path):
++    """Windows built-in OCR (Windows 10/11). Returns lines like ocr(), or None
++    when unavailable (no OCR language pack, PowerShell blocked, etc.)."""
++    ps1 = os.path.join(HERE, "winocr.ps1")
++    exe = shutil.which("powershell") or shutil.which("powershell.exe")
++    if not (IS_WIN and exe and os.path.exists(ps1)):
++        return None
++    try:
++        out = run([exe, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
++                   "-File", ps1, os.path.abspath(path)], timeout=120).stdout.strip()
++        data = json.loads(out[out.index("["):]) if "[" in out else None
++        return data if data else None
++    except Exception:
++        return None
++
++
+ def faces(path):
+     h = helper("tsvision")
+     return json.loads(run([h, "faces", path]).stdout) if h else None
+diff -ruN 03_CONFIGURATION_FILES/original_configuration_files/token-saver/bin/_snap_playwright.mjs 05_INSTALLATION/token-saver/bin/_snap_playwright.mjs
+--- 03_CONFIGURATION_FILES/original_configuration_files/token-saver/bin/_snap_playwright.mjs	2026-12-05 16:23:00.311094265 +0000
++++ 05_INSTALLATION/token-saver/bin/_snap_playwright.mjs	2026-12-05 16:23:41.868539966 +0000
+@@ -3,11 +3,12 @@
+ import { createRequire } from 'module'
+ import fs from 'fs'
+ import path from 'path'
++import { pathToFileURL } from 'url'
+ 
+ const require = createRequire(import.meta.url)
+ const { chromium } = require('playwright')
+ const [target, out, width, reportPath] = process.argv.slice(2)
+-const url = /^(https?|file):/.test(target) ? target : 'file://' + path.resolve(target)
++const url = /^(https?|file):/.test(target) ? target : pathToFileURL(path.resolve(target)).href   // 0.2.0: correct file:/// URL on Windows
+ 
+ const browser = await chromium.launch()
+ const page = await browser.newPage({ viewport: { width: Number(width), height: 900 } })
+diff -ruN 03_CONFIGURATION_FILES/original_configuration_files/token-saver/bin/prep-design 05_INSTALLATION/token-saver/bin/prep-design
+--- 03_CONFIGURATION_FILES/original_configuration_files/token-saver/bin/prep-design	2026-12-05 16:23:00.311073164 +0000
++++ 05_INSTALLATION/token-saver/bin/prep-design	2026-12-05 16:23:41.867492410 +0000
+@@ -27,7 +27,7 @@
+     if h:
+         info = json.loads(K.run([h, "pdf", src, pdir, "1600"]).stdout)
+         files = [p["file"] for p in info["pages"]]
+-        text = open(os.path.join(pdir, "text.txt")).read() if info["textChars"] else None
++        text = open(os.path.join(pdir, "text.txt"), encoding="utf-8", errors="replace").read() if info["textChars"] else None
+     elif K.have("pdftoppm"):
+         os.makedirs(pdir, exist_ok=True)
+         K.run(["pdftoppm", "-png", "-scale-to-x", "1600", "-scale-to-y", "-1", src, os.path.join(pdir, "page")])
+@@ -148,9 +148,9 @@
+             md.append(f"    face at x {f['x']:.0%}, y {f['y']:.0%}, {f['w']:.0%} wide")
+     md += ["", "_All text lines (exact OCR / PDF text) are in `text.txt`. "
+            "Open the raw file only to check a detail the images can't show._"]
+-    open(os.path.join(out, "summary.md"), "w").write("\n".join(md) + "\n")
++    open(os.path.join(out, "summary.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
+ 
+-    with open(os.path.join(out, "text.txt"), "w") as f:
++    with open(os.path.join(out, "text.txt"), "w", encoding="utf-8") as f:
+         if pdf_text:
+             f.write("# PDF text layer\n" + pdf_text + "\n")
+         if lines:
+diff -ruN 03_CONFIGURATION_FILES/original_configuration_files/token-saver/bin/prep-preview 05_INSTALLATION/token-saver/bin/prep-preview
+--- 03_CONFIGURATION_FILES/original_configuration_files/token-saver/bin/prep-preview	2026-12-05 16:23:00.311102895 +0000
++++ 05_INSTALLATION/token-saver/bin/prep-preview	2026-12-05 16:23:41.867782966 +0000
+@@ -96,8 +96,8 @@
+         if ov:
+             md += ["", f"## ⚠ Horizontal overflow at {reports[name].get('viewport')}px"] + [f"- {o}" for o in ov]
+     md += ["", "_Fonts, links, image loads and overflow above are measured from the DOM, so trust them over the picture._"]
+-    open(os.path.join(out, "summary.md"), "w").write("\n".join(md) + "\n")
+-    json.dump(reports, open(os.path.join(out, "report.json"), "w"), indent=1)
++    open(os.path.join(out, "summary.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
++    json.dump(reports, open(os.path.join(out, "report.json"), "w", encoding="utf-8"), indent=1)
+ 
+     after = tok_imgs + len("\n".join(md)) // 4
+     before = raw_shots * K.est_tokens(800, 450)
+diff -ruN 03_CONFIGURATION_FILES/original_configuration_files/token-saver/bin/prep-video 05_INSTALLATION/token-saver/bin/prep-video
+--- 03_CONFIGURATION_FILES/original_configuration_files/token-saver/bin/prep-video	2026-12-05 16:23:00.311033859 +0000
++++ 05_INSTALLATION/token-saver/bin/prep-video	2026-12-05 16:23:41.868379693 +0000
+@@ -19,16 +19,18 @@
+ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ SHEET_MAX = 1280
+ FONTS = ["/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/System/Library/Fonts/Supplemental/Arial.ttf",
+-         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
++         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
++         "C:/Windows/Fonts/arialbd.ttf", "C:/Windows/Fonts/arial.ttf", "C:/Windows/Fonts/segoeui.ttf"]
+ 
+ 
+ def ff(args, **kw):
+-    return subprocess.run(["ffmpeg", "-hide_banner", "-nostdin"] + args, capture_output=True, text=True, **kw)
++    return subprocess.run(["ffmpeg", "-hide_banner", "-nostdin"] + args, capture_output=True, text=True,
++                          encoding="utf-8", errors="replace", **kw)
+ 
+ 
+ def probe(path):
+     out = subprocess.run(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", path],
+-                         capture_output=True, text=True, check=True).stdout
++                         capture_output=True, text=True, check=True, encoding="utf-8", errors="replace").stdout
+     return json.loads(out)
+ 
+ 
+@@ -62,7 +64,8 @@
+     vf = f"scale={width}:-2"
+     if font:
+         txt = label.replace(":", r"\:")
+-        lab = (f",drawtext=fontfile='{font}':text='{txt}':x=6:y=6:fontsize={max(12, width // 22)}"
++        fontarg = font.replace("\\", "/").replace(":", r"\:")   # Windows C:/... must escape the colon
++        lab = (f",drawtext=fontfile='{fontarg}':text='{txt}':x=6:y=6:fontsize={max(12, width // 22)}"
+                ":fontcolor=white:box=1:boxcolor=black@0.6:boxborderw=4")
+         if ff(base + ["-vf", vf + lab, dst]).returncode == 0:
+             return dst
+@@ -112,7 +115,7 @@
+     if not os.path.exists(srt):
+         return None
+     out = []
+-    for block in open(srt).read().strip().split("\n\n"):
++    for block in open(srt, encoding="utf-8", errors="replace").read().strip().split("\n\n"):
+         L = block.splitlines()
+         m = re.match(r"(\d+):(\d+):(\d+)[,.](\d+) --> (\d+):(\d+):(\d+)[,.](\d+)", L[1] if len(L) > 1 else "")
+         if m:
+@@ -132,7 +135,7 @@
+     ap.add_argument("--no-transcript", action="store_true")
+     a = ap.parse_args()
+     if not shutil.which("ffmpeg"):
+-        sys.exit("prep-video needs ffmpeg: brew install ffmpeg")
++        sys.exit("prep-video needs ffmpeg: brew install ffmpeg (macOS) / winget install Gyan.FFmpeg (Windows) / apt install ffmpeg")
+ 
+     src = os.path.abspath(a.src)
+     out = a.out or os.path.splitext(src)[0] + ".vprep"
+@@ -179,16 +182,16 @@
+     tr = None if a.no_transcript or not au else transcript(src, tmp)
+ 
+     # ---- files with full detail ----
+-    with open(os.path.join(out, "scenes.tsv"), "w") as f:
++    with open(os.path.join(out, "scenes.tsv"), "w", encoding="utf-8") as f:
+         f.write("start\tend\tlength\n")
+         for s, e in zip(shots, shots[1:] + [dur]):
+             f.write(f"{s:.2f}\t{e:.2f}\t{e - s:.2f}\n")
+-    with open(os.path.join(out, "silences.tsv"), "w") as f:
++    with open(os.path.join(out, "silences.tsv"), "w", encoding="utf-8") as f:
+         f.write("start\tend\tlength\n")
+         for s, e in sil:
+             f.write(f"{s:.2f}\t{(e if e is not None else dur):.2f}\t{(e if e is not None else dur) - s:.2f}\n")
+     if tr:
+-        with open(os.path.join(out, "transcript.txt"), "w") as f:
++        with open(os.path.join(out, "transcript.txt"), "w", encoding="utf-8") as f:
+             for s, e, t in tr:
+                 f.write(f"[{ts(s)}–{ts(e)}] {t}\n")
+ 
+@@ -226,7 +229,7 @@
+     elif au and not a.no_transcript:
+         md += ["", "_No transcript: install whisper-cpp and a model (see README) to get one._"]
+     md += ["", "_For a closer look at one moment, rerun with `--range START-END` rather than pulling single frames._"]
+-    open(os.path.join(out, "summary.md"), "w").write("\n".join(md) + "\n")
++    open(os.path.join(out, "summary.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
+ 
+     after = K.est_tokens(sw, sh) + (K.est_tokens(rng[2], rng[3]) if rng else 0) + len("\n".join(md)) // 4
+     print(json.dumps({"out": out, "summary": os.path.join(out, "summary.md"),
+diff -ruN 03_CONFIGURATION_FILES/original_configuration_files/token-saver/bin/winocr.ps1 05_INSTALLATION/token-saver/bin/winocr.ps1
+--- 03_CONFIGURATION_FILES/original_configuration_files/token-saver/bin/winocr.ps1	1970-01-01 00:00:00.000000000 +0000
++++ 05_INSTALLATION/token-saver/bin/winocr.ps1	2026-12-05 16:24:18.273500201 +0000
+@@ -0,0 +1,70 @@
++# winocr.ps1 - Windows built-in OCR (Windows.Media.Ocr) for token-saver 0.2.0.
++# The Windows counterpart of the macOS helper `tsvision ocr` (Apple Vision).
++#
++#   powershell -NoProfile -ExecutionPolicy Bypass -File winocr.ps1 <image>
++#
++# Prints a JSON array of text lines: [{"text","x","y","w","h","conf"}], coordinates
++# as fractions of the image size, origin top-left (the same shape _imgkit.ocr returns).
++# Needs Windows PowerShell 5.1 (powershell.exe; WinRT types are not loadable from
++# PowerShell 7) and an OCR language, which Windows normally installs with its display
++# language. Reads the image only; writes nothing; sends nothing anywhere.
++param([Parameter(Mandatory = $true)][string]$Path)
++$ErrorActionPreference = 'Stop'
++[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
++
++Add-Type -AssemblyName System.Runtime.WindowsRuntime
++$null = [Windows.Storage.StorageFile, Windows.Storage, ContentType = WindowsRuntime]
++$null = [Windows.Media.Ocr.OcrEngine, Windows.Foundation, ContentType = WindowsRuntime]
++$null = [Windows.Foundation.IAsyncOperation`1, Windows.Foundation, ContentType = WindowsRuntime]
++$null = [Windows.Graphics.Imaging.SoftwareBitmap, Windows.Foundation, ContentType = WindowsRuntime]
++$null = [Windows.Graphics.Imaging.BitmapDecoder, Windows.Foundation, ContentType = WindowsRuntime]
++$null = [Windows.Storage.Streams.RandomAccessStream, Windows.Storage.Streams, ContentType = WindowsRuntime]
++
++$awaiter = [WindowsRuntimeSystemExtensions].GetMember('GetAwaiter').Where({
++    $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' }, 'First')[0]
++function Await($op, [Type]$type) { $awaiter.MakeGenericMethod($type).Invoke($null, @($op)).GetResult() }
++
++$engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromUserProfileLanguages()
++if ($null -eq $engine) { [Console]::Error.WriteLine('no OCR language installed'); exit 3 }
++
++$full = (Resolve-Path -LiteralPath $Path).Path
++$file = Await ([Windows.Storage.StorageFile]::GetFileFromPathAsync($full)) ([Windows.Storage.StorageFile])
++$stream = Await ($file.OpenAsync([Windows.Storage.FileAccessMode]::Read)) ([Windows.Storage.Streams.IRandomAccessStream])
++$decoder = Await ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($stream)) ([Windows.Graphics.Imaging.BitmapDecoder])
++$W = [double]$decoder.PixelWidth; $H = [double]$decoder.PixelHeight
++
++# The engine refuses images larger than MaxImageDimension: scale those down (coordinates stay fractions).
++$max = [double][Windows.Media.Ocr.OcrEngine]::MaxImageDimension
++$scale = [Math]::Min(1.0, $max / [Math]::Max($W, $H))
++if ($scale -lt 1.0) {
++    $t = New-Object Windows.Graphics.Imaging.BitmapTransform
++    $t.ScaledWidth = [uint32][Math]::Floor($W * $scale); $t.ScaledHeight = [uint32][Math]::Floor($H * $scale)
++    $t.InterpolationMode = [Windows.Graphics.Imaging.BitmapInterpolationMode]::Fant
++    $bmp = Await ($decoder.GetSoftwareBitmapAsync([Windows.Graphics.Imaging.BitmapPixelFormat]::Bgra8,
++            [Windows.Graphics.Imaging.BitmapAlphaMode]::Premultiplied, $t,
++            [Windows.Graphics.Imaging.ExifOrientationMode]::RespectExifOrientation,
++            [Windows.Graphics.Imaging.ColorManagementMode]::DoNotColorManage)) ([Windows.Graphics.Imaging.SoftwareBitmap])
++} else {
++    $bmp = Await ($decoder.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])
++}
++$sw = [double]$bmp.PixelWidth; $sh = [double]$bmp.PixelHeight
++$result = Await ($engine.RecognizeAsync($bmp)) ([Windows.Media.Ocr.OcrResult])
++
++$lines = New-Object System.Collections.ArrayList
++foreach ($line in $result.Lines) {
++    $x0 = [double]::MaxValue; $y0 = [double]::MaxValue; $x1 = 0.0; $y1 = 0.0
++    foreach ($w in $line.Words) {
++        $r = $w.BoundingRect
++        $x0 = [Math]::Min($x0, $r.X); $y0 = [Math]::Min($y0, $r.Y)
++        $x1 = [Math]::Max($x1, $r.X + $r.Width); $y1 = [Math]::Max($y1, $r.Y + $r.Height)
++    }
++    if ($line.Words.Count -eq 0) { continue }
++    [void]$lines.Add([ordered]@{
++        text = $line.Text
++        x = [Math]::Round($x0 / $sw, 5); y = [Math]::Round($y0 / $sh, 5)
++        w = [Math]::Round(($x1 - $x0) / $sw, 5); h = [Math]::Round(($y1 - $y0) / $sh, 5)
++        conf = 1
++    })
++}
++$stream.Dispose()
++if ($lines.Count -eq 0) { '[]' } else { ConvertTo-Json -InputObject @($lines) -Compress -Depth 3 }
+diff -ruN 03_CONFIGURATION_FILES/original_configuration_files/token-saver/classic-hooks/token_saver_hooks.py 05_INSTALLATION/token-saver/classic-hooks/token_saver_hooks.py
+--- 03_CONFIGURATION_FILES/original_configuration_files/token-saver/classic-hooks/token_saver_hooks.py	1970-01-01 00:00:00.000000000 +0000
++++ 05_INSTALLATION/token-saver/classic-hooks/token_saver_hooks.py	2026-12-05 16:24:53.885501474 +0000
+@@ -0,0 +1,74 @@
++#!/usr/bin/env python3
++"""token-saver classic hooks: a FALLBACK for Claude Code builds that cannot load the
++mod's TypeScript hooks module (hooks/register.ts). It reproduces the same two
++behaviours with ordinary settings.json command hooks:
++
++  python token_saver_hooks.py rules   (SessionStart)  -> adds the token rules to context
++  python token_saver_hooks.py nudge   (PreToolUse, matcher "Read")
++        -> the first Read of a raw PDF or a >300 KB image in a session is denied with
++           the prep command; a second Read of the same file goes through.
++
++Use EITHER the mod (preferred) OR these hooks, never both. Fails open: any error
++lets the Read through. Standard library only; works on Windows, macOS and Linux.
++"""
++import json, os, re, sys, tempfile
++
++ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace("\\", "/")
++WIN = os.name == "nt"
++HEAVY = re.compile(r"\.(pdf|png|jpe?g|heic|tiff?|webp|gif)$", re.I)
++PREPPED = re.compile(r"\.(prep|preview|vprep)[\\/]", re.I)
++IMAGE_BYTES = 300_000
++
++
++def cmd(name):
++    return f'python "{ROOT}/bin/{name}"' if WIN else f"{ROOT}/bin/{name}"
++
++
++def rules():
++    clip = ("`Get-Content -Raw <file> | Set-Clipboard` (PowerShell) or `clip < <file>` (cmd/Git Bash)"
++            if WIN else "`pbcopy < file`")
++    return f"""# Token saver
++Prep heavy inputs locally before reading them; the scripts run on this {'PC' if WIN else 'computer'} for free.
++- Design screenshot or full-page PDF to replicate: run `{cmd('prep-design')} "<file>"`, then Read `<file>.prep/summary.md`, `overview.jpg` and (if useful) `detail.jpg`. Exact copy is in `text.txt`. Never slice a PDF into many images.
++- Checking a page you built: run `{cmd('prep-preview')} "<file.html|URL>" [--mobile]` once, then Read `<name>.preview/summary.md` and its one or two images. It reports fonts per role, links, failed images, overflow and console errors from the DOM, so skip screenshot-and-scroll loops in the browser pane.
++- Video to edit, or a motion-graphics render to check: run `{cmd('prep-video')} "<video>"`, then Read `<name>.vprep/summary.md` (shots, silent gaps, loudness, transcript) and `sheet.jpg`. To inspect one moment or animation beat, rerun with `--range START-END` and Read `range.jpg`; never pull frames one by one. Plan cuts from the shot/silence/transcript timestamps, edit with ffmpeg, then check the result with prep-video again.
++- Long files: grep/sed the part you need instead of re-reading the whole file; edit with Edit, not a full Write.
++- Delivering code: save it to a file, {clip} so the person can paste it, and send the file; don't repeat the whole file in chat."""
++
++
++def main():
++    mode = sys.argv[1] if len(sys.argv) > 1 else ""
++    raw = sys.stdin.read()
++    data = json.loads(raw) if raw.strip() else {}
++    if mode == "rules":
++        print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": rules()}}))
++        return
++    if mode != "nudge" or data.get("tool_name") != "Read":
++        return
++    path = (data.get("tool_input") or {}).get("file_path") or ""
++    if not HEAVY.search(path) or PREPPED.search(path) or not os.path.isfile(path):
++        return
++    is_pdf = path.lower().endswith(".pdf")
++    size = os.path.getsize(path)
++    if not is_pdf and size < IMAGE_BYTES:
++        return
++    sid = re.sub(r"[^A-Za-z0-9_-]", "", str(data.get("session_id") or "nosession"))[:80]
++    state = os.path.join(tempfile.gettempdir(), f"token-saver-nudged-{sid}.txt")
++    seen = set(open(state, encoding="utf-8").read().splitlines()) if os.path.exists(state) else set()
++    if path in seen:
++        return
++    with open(state, "a", encoding="utf-8") as f:
++        f.write(path + "\n")
++    reason = (f"token-saver: {round(size / 1024)} KB {'PDF' if is_pdf else 'image'} — prep it first: "
++              f"`{cmd('prep-design')} \"{path}\"` then Read the .prep/summary.md and its images. "
++              "If you truly need the raw file, Read it again and it will go through.")
++    print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse",
++                                             "permissionDecision": "deny",
++                                             "permissionDecisionReason": reason}}))
++
++
++if __name__ == "__main__":
++    try:
++        main()
++    except Exception:
++        sys.exit(0)   # never block the session because the hook failed
+diff -ruN 03_CONFIGURATION_FILES/original_configuration_files/token-saver/hooks/register.ts 05_INSTALLATION/token-saver/hooks/register.ts
+--- 03_CONFIGURATION_FILES/original_configuration_files/token-saver/hooks/register.ts	2026-12-05 16:23:00.311172128 +0000
++++ 05_INSTALLATION/token-saver/hooks/register.ts	2026-12-05 16:23:15.013497938 +0000
+@@ -1,16 +1,35 @@
+ import type { Register } from 'claude-code'
+ 
++// token-saver 0.2.0 (cross-platform port of the original macOS 0.1.0 mod).
++// Changes from 0.1.0: Windows paths (drive letters, backslashes) are recognised,
++// the .vprep/ output folder is exempt like .prep/ and .preview/, the prep commands
++// are spelled `python "<root>/bin/prep-x"` on Windows (no shebang support there),
++// and the clipboard tip names the Windows command. On macOS/Linux the text and
++// behaviour are the same as 0.1.0.
++
+ const HEAVY = /\.(pdf|png|jpe?g|heic|tiff?|webp|gif)$/i
++const PREPPED = /\.(prep|preview|vprep)[\\/]/i
+ const IMAGE_BYTES = 300_000   // below this a raw image read is cheap enough
+ const nudged = new Set<string>()
+ 
+-const rules = (root: string) => `# Token saver
+-Prep heavy inputs locally before reading them; the scripts run on this Mac for free.
+-- Design screenshot or full-page PDF to replicate: run \`${root}/bin/prep-design "<file>"\`, then Read \`<file>.prep/summary.md\`, \`overview.jpg\` and (if useful) \`detail.jpg\`. Exact copy is in \`text.txt\`. Never slice a PDF into many images.
+-- Checking a page you built: run \`${root}/bin/prep-preview "<file.html|URL>" [--mobile]\` once, then Read \`<name>.preview/summary.md\` and its one or two images. It reports fonts per role, links, failed images, overflow and console errors from the DOM, so skip screenshot-and-scroll loops in the browser pane.
+-- Video to edit, or a motion-graphics render to check: run \`${root}/bin/prep-video "<video>"\`, then Read \`<name>.vprep/summary.md\` (shots, silent gaps, loudness, transcript) and \`sheet.jpg\`. To inspect one moment or animation beat, rerun with \`--range START-END\` and Read \`range.jpg\`; never pull frames one by one. Plan cuts from the shot/silence/transcript timestamps, edit with ffmpeg, then check the result with prep-video again.
++const isWindowsRoot = (root: string) => /^[A-Za-z]:[\\/]/.test(root) || root.includes('\\')
++const fwd = (p: string) => p.replace(/\\/g, '/')
++
++// How to call a prep script on this OS. Forward slashes work in Git Bash,
++// PowerShell and cmd alike.
++const cmd = (root: string, name: string) =>
++  isWindowsRoot(root) ? `python "${fwd(root)}/bin/${name}"` : `${root}/bin/${name}`
++
++const rules = (root: string) => {
++  const win = isWindowsRoot(root)
++  return `# Token saver
++Prep heavy inputs locally before reading them; the scripts run on this ${win ? 'PC' : 'Mac'} for free.
++- Design screenshot or full-page PDF to replicate: run \`${cmd(root, 'prep-design')} "<file>"\`, then Read \`<file>.prep/summary.md\`, \`overview.jpg\` and (if useful) \`detail.jpg\`. Exact copy is in \`text.txt\`. Never slice a PDF into many images.
++- Checking a page you built: run \`${cmd(root, 'prep-preview')} "<file.html|URL>" [--mobile]\` once, then Read \`<name>.preview/summary.md\` and its one or two images. It reports fonts per role, links, failed images, overflow and console errors from the DOM, so skip screenshot-and-scroll loops in the browser pane.
++- Video to edit, or a motion-graphics render to check: run \`${cmd(root, 'prep-video')} "<video>"\`, then Read \`<name>.vprep/summary.md\` (shots, silent gaps, loudness, transcript) and \`sheet.jpg\`. To inspect one moment or animation beat, rerun with \`--range START-END\` and Read \`range.jpg\`; never pull frames one by one. Plan cuts from the shot/silence/transcript timestamps, edit with ffmpeg, then check the result with prep-video again.
+ - Long files: grep/sed the part you need instead of re-reading the whole file; edit with Edit, not a full Write.
+-- Delivering code: save it to a file, \`pbcopy < file\` so the person can paste it, and send the file; don't repeat the whole file in chat.`
++- Delivering code: save it to a file, ${win ? '`Get-Content -Raw <file> | Set-Clipboard` (PowerShell) or `clip < <file>` (cmd/Git Bash)' : '`pbcopy < file`'} so the person can paste it, and send the file; don't repeat the whole file in chat.`
++}
+ 
+ export const register: Register = on => {
+   on('prompt.compose', async ($, e, next) => {
+@@ -22,15 +41,15 @@
+   // with the prep command; reading it again goes through.
+   on('tool.call', { tool: 'Read' }, async ($, e, next) => {
+     const path = e.file_path
+-    if (!HEAVY.test(path) || /\.(prep|preview)\//.test(path) || nudged.has(path)) return next(e)
++    if (!HEAVY.test(path) || PREPPED.test(path) || nudged.has(path)) return next(e)
+     const stat = await $.fs.stat(path).catch(() => undefined)
+     const isPdf = /\.pdf$/i.test(path)
+     if (!stat || (!isPdf && stat.size < IMAGE_BYTES)) return next(e)
+     nudged.add(path)
+-    $.ui.status(`token-saver: prep suggested for ${path.split('/').pop()}`)
++    $.ui.status(`token-saver: prep suggested for ${path.split(/[\\/]/).pop()}`)
+     return {
+       deny: `token-saver: ${Math.round(stat.size / 1024)} KB ${isPdf ? 'PDF' : 'image'} — prep it first: ` +
+-        `\`${$.plugin.root}/bin/prep-design "${path}"\` then Read the .prep/summary.md and its images. ` +
++        `\`${cmd($.plugin.root, 'prep-design')} "${path}"\` then Read the .prep/summary.md and its images. ` +
+         `If you truly need the raw file, Read it again and it will go through.`,
+     }
+   }).catch(($, e, next) => next(e))   // never block a Read because the nudge itself failed
+diff -ruN 03_CONFIGURATION_FILES/original_configuration_files/token-saver/install.ps1 05_INSTALLATION/token-saver/install.ps1
+--- 03_CONFIGURATION_FILES/original_configuration_files/token-saver/install.ps1	1970-01-01 00:00:00.000000000 +0000
++++ 05_INSTALLATION/token-saver/install.ps1	2026-12-05 16:26:06.421788379 +0000
+@@ -0,0 +1,155 @@
++<#
++token-saver installer for Windows 10/11 (port of the original macOS install.sh).
++
++  powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 [-Mode Mod|Classic] [-InstallDeps] [-DryRun]
++
++  -Mode Mod      (default) register the folder in CLAUDE_CODE_PLUGIN_DIRS, like install.sh did.
++  -Mode Classic  for Claude Code builds that cannot load the TypeScript hooks module: add two
++                 ordinary settings.json hooks (SessionStart + PreToolUse/Read) instead.
++  -InstallDeps   also install missing tools with winget/npm (ffmpeg, tesseract, poppler,
++                 Playwright Chromium). Without it the installer only reports what is missing.
++  -DryRun        show what would change, change nothing.
++
++What it does (nothing is downloaded unless -InstallDeps; nothing is uploaded):
++  1. copies this folder to %USERPROFILE%\.claude\token-saver (keeps an existing node_modules)
++  2. backs up %USERPROFILE%\.claude\settings.json to settings.json.bak-token-saver-<time>
++  3. merges ONE entry into settings.json (Mod: env.CLAUDE_CODE_PLUGIN_DIRS + env.PYTHONUTF8=1;
++     Classic: two hooks + env.PYTHONUTF8=1). Every other setting is kept as it is.
++  4. reports which optional tools are present and runs a small self-test.
++Uninstall: uninstall.ps1, or delete the folder and restore the backup.
++#>
++param(
++    [ValidateSet('Mod', 'Classic')][string]$Mode = 'Mod',
++    [switch]$InstallDeps,
++    [switch]$DryRun
++)
++$ErrorActionPreference = 'Stop'
++if ($env:OS -ne 'Windows_NT') { Write-Host 'This installer is for Windows. On macOS use install.sh.'; exit 1 }
++
++$Src = Split-Path -Parent $MyInvocation.MyCommand.Path
++$ClaudeDir = Join-Path $env:USERPROFILE '.claude'
++$Dest = Join-Path $ClaudeDir 'token-saver'
++$Settings = Join-Path $ClaudeDir 'settings.json'
++
++function Step($m) { Write-Host "-> $m" -ForegroundColor Cyan }
++function Have($c) { [bool](Get-Command $c -ErrorAction SilentlyContinue) }
++
++# --- Python (required) ---
++$Py = $null
++foreach ($c in @('python', 'py')) {
++    if (Have $c) {
++        $args0 = @(); if ($c -eq 'py') { $args0 = @('-3') }
++        try { $v = & $c @args0 -c "import sys;print(sys.version_info[:2] >= (3,8))" 2>$null } catch { $v = '' }
++        if ($v -match 'True') { $Py = @($c) + $args0; break }
++    }
++}
++if (-not $Py) {
++    Write-Host 'Python 3.8+ is required. Install it with:  winget install -e --id Python.Python.3.12' -ForegroundColor Yellow
++    Write-Host '(Turn off the Microsoft Store "python" alias in Settings > Apps > Advanced app settings > App execution aliases if it opens the Store.)'
++    exit 1
++}
++if ($Py[0] -ne 'python') {
++    Write-Host 'Note: only "py" is on PATH. The token rules call "python"; add Python to PATH or create a python alias.' -ForegroundColor Yellow
++}
++$PyExe = $Py[0]; $PyArgs = @($Py | Select-Object -Skip 1)
++
++# --- 1. copy ---
++Step "copying to $Dest"
++if (-not $DryRun) {
++    New-Item -ItemType Directory -Force -Path $Dest | Out-Null
++    robocopy $Src $Dest /MIR /XD node_modules models build __pycache__ /XF '*.pyc' /NFL /NDL /NJH /NJS /NP | Out-Null
++    if ($LASTEXITCODE -ge 8) { throw "robocopy failed ($LASTEXITCODE)" }
++    $global:LASTEXITCODE = 0
++}
++
++# --- 2. backup + 3. merge settings (JSON edited with Python, which keeps everything else intact) ---
++Step "registering in $Settings (Mode: $Mode)"
++$stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
++if ((Test-Path $Settings) -and -not $DryRun) { Copy-Item $Settings "$Settings.bak-token-saver-$stamp" }
++$merge = @'
++import json, os, sys
++path, dest, mode, dry = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4] == "1"
++s = json.load(open(path, encoding="utf-8-sig")) if os.path.exists(path) and os.path.getsize(path) else {}
++env = s.setdefault("env", {})
++env.setdefault("PYTHONUTF8", "1")
++fwd = dest.replace("\\", "/")
++if mode == "Mod":
++    dirs = [d for d in env.get("CLAUDE_CODE_PLUGIN_DIRS", "").split(";") if d]
++    if not any(os.path.normcase(os.path.normpath(d)) == os.path.normcase(os.path.normpath(dest)) for d in dirs):
++        dirs.append(dest)
++    env["CLAUDE_CODE_PLUGIN_DIRS"] = ";".join(dirs)     # Windows path delimiter is ';'
++else:
++    hooks = s.setdefault("hooks", {})
++    script = f'python "{fwd}/classic-hooks/token_saver_hooks.py"'
++    def add(event, matcher, arg):
++        groups = hooks.setdefault(event, [])
++        c = f"{script} {arg}"
++        if any(h.get("command") == c for g in groups for h in g.get("hooks", [])):
++            return
++        g = {"hooks": [{"type": "command", "command": c}]}
++        if matcher is not None:
++            g["matcher"] = matcher
++        groups.append(g)
++    add("SessionStart", None, "rules")
++    add("PreToolUse", "Read", "nudge")
++out = json.dumps(s, indent=2, ensure_ascii=False)
++if dry:
++    print(out)
++else:
++    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
++    open(path, "w", encoding="utf-8").write(out + "\n")
++    print("settings.json updated")
++'@
++$tmpPy = Join-Path $env:TEMP "token-saver-merge-$stamp.py"
++Set-Content -Path $tmpPy -Value $merge -Encoding UTF8
++$dryFlag = '0'; if ($DryRun) { $dryFlag = '1' }
++& $PyExe @PyArgs $tmpPy $Settings $Dest $Mode $dryFlag
++Remove-Item $tmpPy -ErrorAction SilentlyContinue
++
++# --- 4. optional tools ---
++Step 'checking tools'
++$tess = (Have 'tesseract') -or (Test-Path 'C:\Program Files\Tesseract-OCR\tesseract.exe')
++$report = [ordered]@{
++    'ffmpeg + ffprobe (needed: images on Windows, prep-video)' = (Have 'ffmpeg') -and (Have 'ffprobe')
++    'tesseract (OCR fallback)'                                   = $tess
++    'pdftoppm/pdftotext (Poppler, needed for PDFs)'              = (Have 'pdftoppm')
++    'node (needed for prep-preview)'                             = (Have 'node')
++    'Playwright in token-saver folder (prep-preview)'            = (Test-Path (Join-Path $Dest 'node_modules\playwright'))
++}
++$report.GetEnumerator() | ForEach-Object { Write-Host ("   {0,-58} {1}" -f $_.Key, $(if ($_.Value) { 'found' } else { 'MISSING' })) }
++
++if ($InstallDeps -and -not $DryRun) {
++    Step 'installing missing tools (winget/npm)'
++    if (-not ($report.Values -contains $false)) { Write-Host '   nothing to install' }
++    if (-not ((Have 'ffmpeg') -and (Have 'ffprobe'))) { winget install -e --id Gyan.FFmpeg --accept-source-agreements --accept-package-agreements }
++    if (-not $tess) { winget install -e --id UB-Mannheim.TesseractOCR --accept-source-agreements --accept-package-agreements }
++    if (-not (Have 'pdftoppm')) { winget install -e --id oschwartz10612.Poppler --accept-source-agreements --accept-package-agreements }
++    if (-not (Have 'node')) { winget install -e --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements }
++    if ((Have 'npm') -and -not (Test-Path (Join-Path $Dest 'node_modules\playwright'))) {
++        Push-Location $Dest
++        npm install --no-save --no-fund --no-audit playwright
++        npx playwright install chromium
++        Pop-Location
++    }
++    Write-Host '   Open a NEW terminal so PATH changes from winget take effect, then re-run with no switches to re-check.' -ForegroundColor Yellow
++} elseif ($report.Values -contains $false) {
++    Write-Host '   Re-run with -InstallDeps to install the missing tools, or install them yourself (see README).' -ForegroundColor Yellow
++}
++
++# --- self-test (Windows OCR) ---
++if (-not $DryRun -and (Have 'ffmpeg')) {
++    Step 'self-test: Windows OCR'
++    $png = Join-Path $env:TEMP "token-saver-selftest-$stamp.png"
++    $font = 'C\:/Windows/Fonts/arial.ttf'
++    ffmpeg -loglevel error -y -f lavfi -i 'color=c=white:s=900x200' -vf "drawtext=fontfile='$font':text='Token saver works':fontsize=64:x=40:y=60:fontcolor=black" -frames:v 1 $png 2>$null
++    if (Test-Path $png) {
++        $o = powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Dest 'bin\winocr.ps1') $png 2>&1
++        if ("$o" -match 'Token') { Write-Host '   Windows OCR OK' } else { Write-Host "   Windows OCR did not read the test image ($o); tesseract will be used if installed." -ForegroundColor Yellow }
++        Remove-Item $png -ErrorAction SilentlyContinue
++    }
++}
++
++Write-Host ''
++Write-Host 'Done. Start a NEW Claude Code session; the token rules and the Read nudge load automatically.' -ForegroundColor Green
++Write-Host "Backup of your settings: $Settings.bak-token-saver-$stamp"
++Write-Host 'Uninstall: powershell -ExecutionPolicy Bypass -File "%USERPROFILE%\.claude\token-saver\uninstall.ps1"'
+diff -ruN 03_CONFIGURATION_FILES/original_configuration_files/token-saver/tests/register.test.ts 05_INSTALLATION/token-saver/tests/register.test.ts
+--- 03_CONFIGURATION_FILES/original_configuration_files/token-saver/tests/register.test.ts	2026-12-05 16:23:00.311189385 +0000
++++ 05_INSTALLATION/token-saver/tests/register.test.ts	2026-12-05 16:23:20.826281147 +0000
+@@ -28,3 +28,15 @@
+   expect(mine?.text).toMatch(/prep-preview/)
+   expect(mine?.text).toMatch(/prep-video/)
+ })
++
++test('Windows paths: a big image is nudged, prepped output in .prep/.vprep reads through', async ($, on) => {
++  on('fs.stat', () => ({ value: { kind: 'file', size: 650_000, mtimeMs: 0, isLink: false } }))
++  on('ui.status', () => ({ value: undefined }))
++  on('tool.call', () => ({ result: {} }))
++
++  const first = await $.tool.call({ tool: 'Read', file_path: 'C:\\Users\\u\\Downloads\\design.png' })
++  expect(first.deny).toMatch(/prep-design/)
++  for (const file_path of ['C:\\x\\design.prep\\overview.jpg', 'C:\\x\\clip.vprep\\sheet.jpg', '/x/clip.vprep/sheet.jpg']) {
++    expect((await $.tool.call({ tool: 'Read', file_path })).deny).toBeUndefined()
++  }
++})
+diff -ruN 03_CONFIGURATION_FILES/original_configuration_files/token-saver/uninstall.ps1 05_INSTALLATION/token-saver/uninstall.ps1
+--- 03_CONFIGURATION_FILES/original_configuration_files/token-saver/uninstall.ps1	1970-01-01 00:00:00.000000000 +0000
++++ 05_INSTALLATION/token-saver/uninstall.ps1	2026-12-05 16:25:45.989503338 +0000
+@@ -0,0 +1,40 @@
++<#
++token-saver uninstaller for Windows. Removes ONLY what install.ps1 added:
++the token-saver entry in env.CLAUDE_CODE_PLUGIN_DIRS, the two classic hooks that call
++token_saver_hooks.py, and (with -RemoveFolder) %USERPROFILE%\.claude\token-saver.
++env.PYTHONUTF8 is left in place (harmless); remove it by hand if you want.
++  powershell -NoProfile -ExecutionPolicy Bypass -File uninstall.ps1 [-RemoveFolder]
++#>
++param([switch]$RemoveFolder)
++$ErrorActionPreference = 'Stop'
++$ClaudeDir = Join-Path $env:USERPROFILE '.claude'
++$Dest = Join-Path $ClaudeDir 'token-saver'
++$Settings = Join-Path $ClaudeDir 'settings.json'
++$py = 'python'; if (-not (Get-Command python -ErrorAction SilentlyContinue)) { $py = 'py' }
++if (Test-Path $Settings) {
++    Copy-Item $Settings "$Settings.bak-token-saver-uninstall-$(Get-Date -Format yyyyMMdd-HHmmss)"
++    $code = @'
++import json, os, sys
++path, dest = sys.argv[1], sys.argv[2]
++s = json.load(open(path, encoding="utf-8-sig"))
++env = s.get("env", {})
++if "CLAUDE_CODE_PLUGIN_DIRS" in env:
++    keep = [d for d in env["CLAUDE_CODE_PLUGIN_DIRS"].split(";") if d and os.path.normcase(os.path.normpath(d)) != os.path.normcase(os.path.normpath(dest))]
++    if keep: env["CLAUDE_CODE_PLUGIN_DIRS"] = ";".join(keep)
++    else: env.pop("CLAUDE_CODE_PLUGIN_DIRS")
++for ev, groups in list(s.get("hooks", {}).items()):
++    for g in groups:
++        g["hooks"] = [h for h in g.get("hooks", []) if "token_saver_hooks.py" not in h.get("command", "")]
++    s["hooks"][ev] = [g for g in groups if g.get("hooks")]
++    if not s["hooks"][ev]: s["hooks"].pop(ev)
++if "hooks" in s and not s["hooks"]: s.pop("hooks")
++open(path, "w", encoding="utf-8").write(json.dumps(s, indent=2, ensure_ascii=False) + "\n")
++print("settings.json cleaned")
++'@
++    $tmp = Join-Path $env:TEMP 'token-saver-uninstall.py'
++    Set-Content -Path $tmp -Value $code -Encoding UTF8
++    & $py $tmp $Settings $Dest
++    Remove-Item $tmp -ErrorAction SilentlyContinue
++}
++if ($RemoveFolder -and (Test-Path $Dest)) { Remove-Item -Recurse -Force $Dest; Write-Host "removed $Dest" }
++Write-Host 'Done. Start a new Claude Code session.'
