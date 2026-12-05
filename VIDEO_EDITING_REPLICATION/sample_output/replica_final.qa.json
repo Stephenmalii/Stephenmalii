@@ -1,0 +1,34 @@
+{
+  "file": "out/replica_final.mp4",
+  "duration_s": 14.3,
+  "size_bytes": 7954576,
+  "video": {
+    "codec_name": "h264",
+    "codec_type": "video",
+    "width": 1920,
+    "height": 1080,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "30/1"
+  },
+  "audio": {
+    "codec_name": "aac",
+    "codec_type": "audio",
+    "sample_rate": "48000",
+    "channels": 2,
+    "r_frame_rate": "0/0"
+  },
+  "integrated_lufs": -15.3,
+  "true_peak_dbfs": "-1.4",
+  "silence_starts": [],
+  "checks": {
+    "video_h264": true,
+    "video_1080p": true,
+    "video_30fps": true,
+    "yuv420p": true,
+    "audio_aac_48k_stereo": true,
+    "loudness_within_2LU": true,
+    "no_silence_gaps_over_0.5s": true,
+    "contact_sheet": true
+  },
+  "sheet": "out/replica_final.sheet.png"
+}
